@@ -504,7 +504,8 @@ const NOTES={
   '<b>Groin & hips:</b> Copenhagens and hip mobility every week. Adductor strains are among the most common hockey injuries.',
   '<b>Barbell squat & bench</b> only appear once spotter arms or safety straps are ticked in Gear. Until then you get DB/KB versions.',
   '<b>Return-to-training (first 4–6 weeks):</b> low jumps you step down from, med-ball throws, sled pushes instead of sprints, no hard cuts. Joints and tendons adapt slower than muscle, and slower still in a calorie deficit. Switch it off in Plan when lifting feels routine.',
-  '<b>Finisher is optional:</b> 1–2 times a week (Days 1 and 3), and skip it on hockey days. Strength protects muscle; conditioning can wait.',
+  '<b>Hockey:</b> one beer-league game, Sundays, all year. It counts as a conditioning session. Train Mon/Wed/Fri and keep Saturday off or easy.',
+  '<b>Finisher is optional:</b> 1–2 times a week (Days 1 and 3). Skip it if you’re beat up. Strength protects muscle; conditioning can wait.',
   '<b>Fuel first:</b> a small protein snack 60–90 min before training, and don’t lift heavy fasted. In a deficit, holding your strength steady is a win. Expect the 5-rep tests to move after about 8 weeks.'
  ]
 };
@@ -660,7 +661,7 @@ function itemRx(a,secType,ex,week){
  if(!m)return{sets:1,reps:base,text:base,target:null,unit:'reps',side:false};
  let s=+m[1];const reps=m[2];
  if(secType==='str'){if(week===2||week===3)s+=1;if(week===4)s=Math.max(2,s-1);s=Math.min(s,a==='emma'?4:5);}
- else if(secType==='perf'){if(st.phase==='off'&&(week===2||week===3))s+=1;if(week===4)s=Math.max(2,s-1);}
+ else if(secType==='perf'){if((st.phase==='off'||a==='chris')&&(week===2||week===3))s+=1;if(week===4)s=Math.max(2,s-1);}
  else if(secType==='fin'){if(week===3)s+=1;if(week===4)s=Math.max(3,s-2);}
  const unit=unitOf(ex,reps);const side=/\/side/.test(reps);const t=parseInt(reps,10);
  return{sets:s,reps,text:s+' × '+reps,target:isFinite(t)&&!ex.unit?t:null,unit,side};
@@ -772,13 +773,13 @@ function renderToday(){
  const ct=a==='emma'?contacts(a,g):0;
  let h='<div class="card hero">'+(a==='emma'?CREST:'')+'<div class="spread"><div class="kicker">'+esc(PEOPLE[a].name)+' · Block '+st.block+' · Week '+ses.week+' · Day '+ses.day+'</div><span class="pill ac">'+esc(wk.n)+'</span></div>'+
   '<h2>'+esc(g.title)+'</h2><div class="muted small">'+esc(wk.d)+'</div>'+
-  '<div class="row" style="margin-top:10px">'+(ct?'<span class="pill">≈ '+ct+' foot contacts</span>':'')+'<span class="pill">'+(st.phase==='in'?'In-season':'Off-season')+'</span>'+(ramping(a)?'<span class="pill">Return-to-training</span>':'')+(prev?'<span class="pill ok">Logged '+fmtDate(prev.date)+'</span>':'')+'</div>'+
+  '<div class="row" style="margin-top:10px">'+(ct?'<span class="pill">≈ '+ct+' foot contacts</span>':'')+'<span class="pill">'+(a==='chris'?'Hockey Sundays':st.phase==='in'?'In-season':'Off-season')+'</span>'+(ramping(a)?'<span class="pill">Return-to-training</span>':'')+(prev?'<span class="pill ok">Logged '+fmtDate(prev.date)+'</span>':'')+'</div>'+
   '<div style="margin-top:10px"><select data-act="pick">'+opts+'</select></div></div>';
  h+=teamCard(a);
  if(a==='chris')h+='<div class="card fuel"><b>Fuel first.</b> Have a small protein snack 60–90 min before training. Don’t lift heavy fasted. If it’s a low-appetite or queasy day, make it a rest day.</div>';
  h+='<div class="card" style="padding:10px 14px"><div class="restbar"><span class="small muted" style="flex:1">Rest timer</span><button class="btn sm" data-act="rest" data-s="60">60s</button><button class="btn sm" data-act="rest" data-s="90">90s</button><button class="btn sm" data-act="rest" data-s="120">2m</button><span class="t" id="restT">–</span></div></div>';
  g.secs.forEach((sc,si)=>{if(!sc.items.length)return;
-  const sub=sc.type==='perf'?'Fresh legs, full effort, full rest':sc.type==='str'?'Superset A1↔A2, then B1↔B2↔B3':sc.type==='prep'?'~8 min':sc.type==='fin'?(a==='chris'?'Skip it on hockey days':'Hard but controlled'):'~5 min';
+  const sub=sc.type==='perf'?'Fresh legs, full effort, full rest':sc.type==='str'?'Superset A1↔A2, then B1↔B2↔B3':sc.type==='prep'?'~8 min':sc.type==='fin'?(a==='chris'?'Skip it if you’re beat up':'Hard but controlled'):'~5 min';
   h+='<section class="sec"><div class="sec-h"><h3>'+esc(sc.name)+'</h3><span class="muted">'+sub+'</span></div>';
   sc.items.forEach(it=>{h+=sc.type==='prep'||sc.type==='cool'?renderCheck(a,ses,g,sc,it,d):renderItem(a,ses,g,sc,it,d);});
   h+='</section>';});
@@ -821,8 +822,8 @@ function renderPlan(){
  const doneN=list.filter(s=>isDone(a,s.key)).length;
  let h=personHero(a,'<div class="row" style="margin-top:10px"><span class="pill ac">Block '+st.block+'</span><span class="pill">'+doneN+' / '+list.length+' sessions done</span></div>');
  h+='<div class="card"><div class="kicker" style="margin-bottom:8px">Sessions per week</div><div class="seg" style="display:inline-flex">'+[2,3,4].map(n=>'<button data-act="days" data-n="'+n+'" class="'+(st.days===n?'on':'')+'">'+n+'</button>').join('')+'</div>'+
-  '<div class="kicker" style="margin:14px 0 8px">Season</div><div class="seg" style="display:inline-flex"><button data-act="phase" data-p="in" class="'+(st.phase==='in'?'on':'')+'">In-season</button><button data-act="phase" data-p="off" class="'+(st.phase==='off'?'on':'')+'">Off-season</button></div>'+
-  '<div class="small muted" style="margin-top:8px">'+(st.phase==='in'?'In-season keeps jump and sprint volume flat across the block'+(a==='emma'?' and skips the finisher, since practices handle conditioning.':'.'):'Off-season adds a set to Performance in weeks 2–3'+(a==='emma'?' and adds a short finisher.':'.'))+'</div>'+(a==='chris'?'<div class="kicker" style="margin:14px 0 8px">Return-to-training</div><div class="seg" style="display:inline-flex"><button data-act="ramp" data-v="1" class="'+(st.ramp?'on':'')+'">On</button><button data-act="ramp" data-v="0" class="'+(!st.ramp?'on':'')+'">Off</button></div><div class="small muted" style="margin-top:8px">'+(st.ramp?'On: low jumps with step-downs, med-ball throws, sled pushes instead of sprints, and no hard cuts. Turn it off after 4–6 weeks, once lifting feels routine.':'Off: full plyos, sprints and agility are back in the plan.')+'</div>':'')+'</div>';
+  (a==='emma'?'<div class="kicker" style="margin:14px 0 8px">Season</div><div class="seg" style="display:inline-flex"><button data-act="phase" data-p="in" class="'+(st.phase==='in'?'on':'')+'">In-season</button><button data-act="phase" data-p="off" class="'+(st.phase==='off'?'on':'')+'">Off-season</button></div>'+
+  '<div class="small muted" style="margin-top:8px">'+(st.phase==='in'?'In-season keeps jump and sprint volume flat across the block'+(a==='emma'?' and skips the finisher, since practices handle conditioning.':'.'):'Off-season adds a set to Performance in weeks 2–3'+(a==='emma'?' and adds a short finisher.':'.'))+'</div>':'<div class="kicker" style="margin:14px 0 8px">Weekly schedule</div><div class="small">'+({2:'Tue · Thu',3:'Mon · Wed · Fri',4:'Mon · Tue · Thu · Fri'}[st.days])+' &nbsp;·&nbsp; <b>Sun: beer league</b></div><div class="small muted" style="margin-top:6px">One game a week counts as a conditioning day, so the plan runs year-round with normal progression. Keep Saturday off or easy so your legs are fresh for Sunday.</div>')+(a==='chris'?'<div class="kicker" style="margin:14px 0 8px">Return-to-training</div><div class="seg" style="display:inline-flex"><button data-act="ramp" data-v="1" class="'+(st.ramp?'on':'')+'">On</button><button data-act="ramp" data-v="0" class="'+(!st.ramp?'on':'')+'">Off</button></div><div class="small muted" style="margin-top:8px">'+(st.ramp?'On: low jumps with step-downs, med-ball throws, sled pushes instead of sprints, and no hard cuts. Turn it off after 4–6 weeks, once lifting feels routine.':'Off: full plyos, sprints and agility are back in the plan.')+'</div>':'')+'</div>';
  h+='<div class="card"><div class="spread" style="margin-bottom:6px"><h3 style="font-size:18px">4-week block</h3><span class="small muted">Tap a session to open it</span></div>';
  for(let w=1;w<=4;w++){h+='<div class="wk"><div class="w">Week '+w+'<small>'+WEEKS[w].n+'</small></div><div class="chips">';
   list.filter(s=>s.week===w).forEach(s=>{const dn=isDone(a,s.key),isN=nx&&nx.key===s.key;h+='<button class="chip '+(dn?'done':'')+(isN?' next':'')+'" data-act="open" data-key="'+s.key+'">'+(dn?'✓ ':isN?'● ':'')+'Day '+s.day+'</button>';});
