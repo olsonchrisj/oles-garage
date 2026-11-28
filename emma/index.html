@@ -163,6 +163,7 @@ body.emma #toast{background:#c8102e;color:#fff}
 body.emma main .seg button.on{background:#c8102e;color:#fff}
 body.emma .btn.danger{color:#c8102e;border-color:#c8102e}
 .team .tm-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.rpe-l{list-style:none;padding-left:0!important}.rpe-l li{margin:3px 0}.rpe-l b{display:inline-block;min-width:96px;color:var(--ac)}
 .fuel{font-size:14px;border-left:4px solid var(--ac)}
 .tm{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px}
 .tm-n{font:600 13px Oswald,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ac);margin-bottom:2px}
@@ -763,6 +764,12 @@ async function importData(data){
  for(const t of (Array.isArray(data.tests)?data.tests:[]).slice(0,2000)){if(!validTest(t))continue;const e=oldT.get(t.id);if(!e||(t.ts||0)>(e.ts||0)){await Store.put('tests',t);add++;}}
  const from=data.from==='emma'||data.from==='chris'?data.from:OTHER[S.a];const meta=syncMeta();meta.recv=meta.recv||{};meta.recv[from]=Date.now();lsSet('og_sync',meta);
  S.recvBox=false;S.drafts={};if(data.backup){toast(add?'Restored '+add+' item'+(add===1?'':'s')+' from backup':'Backup already matches this phone');render();return true;}toast(add?'Added '+add+' update'+(add===1?'':'s')+' from '+callName(from)+' 💪':'Already up to date with '+callName(from));render();return true;}
+function rpeHelp(kind){
+ const sets='<ol class="rpe-l"><li><b>10</b> nothing left, couldn’t do another rep</li><li><b>9</b> 1 more rep in the tank</li><li><b>8</b> 2 more reps</li><li><b>7</b> 3 more reps, moving well</li><li><b>6 and under</b> warm-up weight</li></ol>';
+ const ses='<ol class="rpe-l"><li><b>1–4</b> easy, barely worked</li><li><b>5–6</b> moderate, could have done more</li><li><b>7</b> solid work, the target most days</li><li><b>8</b> hard, OK now and then</li><li><b>9–10</b> too much for a training day</li></ol>';
+ return '<details class="how"><summary>What’s RPE?</summary><div class="small" style="margin-top:6px">RPE = <b>Rate of Perceived Exertion</b>, how hard it felt on a 1–10 scale.</div>'+
+  (kind==='session'?'<div class="small" style="margin-top:6px"><b>For the whole session:</b></div>'+ses+'<div class="small muted">If most sessions land at 9–10, the weights are going up too fast.</div>'
+  :'<div class="small" style="margin-top:6px"><b>For a set, count reps left in the tank:</b></div>'+sets+'<div class="small muted">Main lifts aim for <b>RPE 7–8</b>: stop with 2–3 good reps left. When every set feels like that, add 5 lb next time.</div>')+'</details>';}
 function renderToday(){
  const a=S.a,st=S.settings.athletes[a];const list=blockSessions(a);
  let ses=list.find(s=>s.key===S.sel[a])||nextSession(a);
@@ -780,10 +787,10 @@ function renderToday(){
  h+='<div class="card" style="padding:10px 14px"><div class="restbar"><span class="small muted" style="flex:1">Rest timer</span><button class="btn sm" data-act="rest" data-s="60">60s</button><button class="btn sm" data-act="rest" data-s="90">90s</button><button class="btn sm" data-act="rest" data-s="120">2m</button><span class="t" id="restT">–</span></div></div>';
  g.secs.forEach((sc,si)=>{if(!sc.items.length)return;
   const sub=sc.type==='perf'?'Fresh legs, full effort, full rest':sc.type==='str'?'Superset A1↔A2, then B1↔B2↔B3':sc.type==='prep'?'~8 min':sc.type==='fin'?(a==='chris'?'Skip it if you’re beat up':'Hard but controlled'):'~5 min';
-  h+='<section class="sec"><div class="sec-h"><h3>'+esc(sc.name)+'</h3><span class="muted">'+sub+'</span></div>';
+  h+='<section class="sec"><div class="sec-h"><h3>'+esc(sc.name)+'</h3><span class="muted">'+sub+'</span></div>'+(sc.type==='str'?'<div style="padding:0 14px 6px">'+rpeHelp('set')+'</div>':'');
   sc.items.forEach(it=>{h+=sc.type==='prep'||sc.type==='cool'?renderCheck(a,ses,g,sc,it,d):renderItem(a,ses,g,sc,it,d);});
   h+='</section>';});
- h+='<div class="card"><div class="kicker" style="margin-bottom:8px">How hard was it? (session RPE)</div><div class="rpe">'+[1,2,3,4,5,6,7,8,9,10].map(n=>'<button data-act="rpe" data-n="'+n+'" class="'+(d.rpe===n?'on':'')+'">'+n+'</button>').join('')+'</div>'+
+ h+='<div class="card"><div class="kicker" style="margin-bottom:8px">How hard was it? (session RPE)</div>'+rpeHelp('session')+'<div style="height:8px"></div><div class="rpe">'+[1,2,3,4,5,6,7,8,9,10].map(n=>'<button data-act="rpe" data-n="'+n+'" class="'+(d.rpe===n?'on':'')+'">'+n+'</button>').join('')+'</div>'+
   '<div class="small muted" style="margin-top:6px">6–7 = solid work · 8 = hard · 9–10 = too much for a training day</div>'+
   '<div style="margin-top:12px"><textarea data-f="notes" placeholder="Notes: band color, how she felt, anything sore…">'+esc(d.notes||'')+'</textarea></div>'+
   '<button class="btn pri block" style="margin-top:12px" data-act="save"'+(S.saving?' disabled':'')+'>'+(S.saving?'Saving…':'Save session')+'</button>'+
