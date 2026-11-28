@@ -163,6 +163,7 @@ body.emma #toast{background:#c8102e;color:#fff}
 body.emma main .seg button.on{background:#c8102e;color:#fff}
 body.emma .btn.danger{color:#c8102e;border-color:#c8102e}
 .team .tm-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.fuel{font-size:14px;border-left:4px solid var(--ac)}
 .tm{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px}
 .tm-n{font:600 13px Oswald,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ac);margin-bottom:2px}
 .tm b{font-size:22px}
@@ -501,15 +502,18 @@ const NOTES={
   '<b>Main lifts at RPE 7–8:</b> leave 2–3 reps in reserve. When every set is clean, add 5 lb. Weeks 2–3 add volume, week 4 deloads.',
   '<b>Hockey engine:</b> SkiErg intervals match shift length (≈40 s on, 2:00 off). Sled work builds legs without much knee stress. The RowErg alternates with the SkiErg.',
   '<b>Groin & hips:</b> Copenhagens and hip mobility every week. Adductor strains are among the most common hockey injuries.',
-  '<b>Barbell squat & bench</b> only appear once spotter arms or safety straps are ticked in Gear. Until then you get DB/KB versions.'
+  '<b>Barbell squat & bench</b> only appear once spotter arms or safety straps are ticked in Gear. Until then you get DB/KB versions.',
+  '<b>Return-to-training (first 4–6 weeks):</b> low jumps you step down from, med-ball throws, sled pushes instead of sprints, no hard cuts. Joints and tendons adapt slower than muscle, and slower still in a calorie deficit. Switch it off in Plan when lifting feels routine.',
+  '<b>Finisher is optional:</b> 1–2 times a week (Days 1 and 3), and skip it on hockey days. Strength protects muscle; conditioning can wait.',
+  '<b>Fuel first:</b> a small protein snack 60–90 min before training, and don’t lift heavy fasted. In a deficit, holding your strength steady is a win. Expect the 5-rep tests to move after about 8 weeks.'
  ]
 };
 
 const RECS=[
+ {p:'Buy first',name:'Spotter arms / safety straps for your fold-back rack',price:'Model-specific',url:'https://www.roguefitness.com/rigs-racks',who:'Chris',why:'Buy these first. They unlock barbell squat and bench, the best lifts for keeping leg and chest muscle, and they’re required for heavy lifting alone in a garage. Match them to your exact fold-back model. The app keeps those lifts off the plan until you tick this in Gear.',eq:'spotters'},
  {p:'Buy first',name:'Rogue Echo Slam Balls — 10 lb + 20 lb',price:'≈ $44 + $55',url:'https://www.roguefitness.com/rogue-echo-slam-balls',who:'Both',why:'Your wall balls shouldn’t be slammed. Dead-bounce slam balls unlock overhead and rotational slams for lacrosse shooting power and a great finisher for you.',eq:'slamball'},
  {p:'Buy first',name:'Mini hurdles — Rogue 2-in-1 Step Hurdles (×4–6) or SKLZ 6x set',price:'SKLZ 6-pack ≈ $75',url:'https://www.roguefitness.com/2-in-1-hurdles',who:'Emma',why:'Foot speed, hurdle hops and lateral run-throughs. Rogue sells the 2-in-1 hurdles individually with 2.5", 6" and 12" settings. They fold flat, so they fit the garage.',eq:'hurdles'},
  {p:'High value',name:'Slideboard (not Rogue — UltraSlide / Perform Better)',price:'≈ $110–$250+',url:'https://www.performbetter.com/UltraSlide-Slideboard',who:'Both',why:'The closest thing to skating off the ice: lateral push, adductors and conditioning for both of you. Rogue doesn’t carry one, so this is the exception.',eq:'slideboard'},
- {p:'Check first',name:'Spotter arms / safety straps for your fold-back rack',price:'Model-specific',url:'https://www.roguefitness.com/rigs-racks',who:'Chris',why:'Required before heavy barbell squats and bench in a garage alone. Match them to your exact fold-back model. The app keeps those lifts off the plan until you tick this in Gear.',eq:'spotters'},
  {p:'When she’s ready',name:'Rogue Bella Bar 2.0 (15 kg, 25 mm)',price:'≈ $235',url:'https://www.roguefitness.com/rogue-bella-bar',who:'Emma',why:'A lighter bar with a thinner grip for smaller hands. It opens up barbell squats, RDLs and landmine work as she grows into it.',eq:'bella'},
  {p:'Nice to have',name:'Rogue LB Change Plates (2.5 / 5 lb pairs)',price:'2.5 lb pair ≈ $51 · 35 lb set ≈ $228',url:'https://www.roguefitness.com/rogue-lb-change-plates',who:'Both',why:'Smaller jumps than bumpers allow, so progress doesn’t stall at 10-lb increments.',eq:'change'},
  {p:'Big ticket',name:'Rogue Echo Bike V3',price:'≈ $895 on sale (normally $945)',url:'https://www.roguefitness.com/rogue-echo-bike',who:'Both',why:'Low-impact, lower-body conditioning that pairs with the SkiErg. Good for shift-style intervals on days when your knees want a break.',eq:'echobike'}
@@ -535,7 +539,7 @@ const SHIELD=EMBLEM('#c8102e','#fff','#1c1214');
 const CREST='<div class="crest">'+EMBLEM('#fff','#c8102e','#fff')+'<div><div class="crest-t">Emma · Red Knights</div><div class="crest-s">Goalie · Attack · Train like a Knight</div></div></div>';
 if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname)){window.addEventListener('load',()=>{navigator.serviceWorker.register(window.OG_SW||'sw.js').catch(()=>{});});}
 /* ============================== STATE ============================== */
-function defaultSettings(){const eq={};EQUIP.forEach(e=>eq[e.id]=e.own);return{v:1,kbSizes:'18, 26, 35, 44',equipment:eq,athletes:{emma:{days:2,phase:'in',block:1,seed:'b1',swaps:{}},chris:{days:3,phase:'in',block:1,seed:'b1',swaps:{}}}};}
+function defaultSettings(){const eq={};EQUIP.forEach(e=>eq[e.id]=e.own);return{v:1,kbSizes:'18, 26, 35, 44',equipment:eq,athletes:{emma:{days:2,phase:'in',block:1,seed:'b1',swaps:{}},chris:{days:3,phase:'in',block:1,seed:'b1',swaps:{},ramp:true}}};}
 const S={a:'emma',tab:'today',settings:defaultSettings(),logs:[],tests:[],sel:{},drafts:{},liftSel:{},testSel:{},open:{},confirm:null,pendingRender:false,saving:false,sendBox:null,recvBox:false};
 let picked=false;try{const p=JSON.parse(localStorage.getItem('og_ui')||'{}');const df=localStorage.getItem('og_default')||window.OG_DEFAULT;if(df==='emma'||df==='chris'){S.a=df;picked=true;}else if(p.a==='emma'||p.a==='chris'){S.a=p.a;picked=!!p.a;}if(['today','plan','progress','gear'].includes(p.tab))S.tab=p.tab;}catch(e){}
 
@@ -563,7 +567,7 @@ function mergeSettings(raw){
  if(raw.equipment&&typeof raw.equipment==='object')EQUIP.forEach(e=>{if(typeof raw.equipment[e.id]==='boolean')d.equipment[e.id]=raw.equipment[e.id];});
  if(raw.defaultProfile==='emma'||raw.defaultProfile==='chris')d.defaultProfile=raw.defaultProfile;
  ['emma','chris'].forEach(a=>{const r=raw.athletes&&raw.athletes[a];if(!r||typeof r!=='object')return;const t=d.athletes[a];
-  if([2,3,4].includes(r.days))t.days=r.days;if(r.phase==='in'||r.phase==='off')t.phase=r.phase;
+  if([2,3,4].includes(r.days))t.days=r.days;if(r.phase==='in'||r.phase==='off')t.phase=r.phase;if(typeof r.ramp==='boolean')t.ramp=r.ramp;
   if(Number.isInteger(r.block)&&r.block>0&&r.block<1000)t.block=r.block;if(typeof r.seed==='string')t.seed=r.seed.slice(0,40);
   if(r.swaps&&typeof r.swaps==='object')Object.keys(r.swaps).slice(0,300).forEach(k=>{if(typeof r.swaps[k]==='string'&&EXI[r.swaps[k]])t.swaps[k]=r.swaps[k];});});
  return d;
@@ -617,7 +621,11 @@ function setSync(t,cls){const el=$('#sync');el.innerHTML='<span class="dot '+(cl
 /* ============================== PLAN ENGINE ============================== */
 function hasEq(e){const q=S.settings.equipment;return e.eq.every(x=>q[x])&&(!e.any.length||e.any.some(x=>q[x]));}
 function fits(e,a){return (e.who==='both'||e.who===a)&&hasEq(e);}
-function cands(slot,a,tag){let c=EX.filter(e=>e.slots.includes(slot)&&fits(e,a));if(slot==='sport')c=c.filter(e=>e.tag===tag);return c;}
+const RAMP={plyo:['pl_box','pl_pogo','rp_chest','rp_slam'],speed:['sp_push','sp_march'],agility:['la_shuffle','la_stepup','la_drag','la_slide'],lateral:['la_shuffle','la_slide','la_drag','la_stepup'],sport:['sh_slide','la_drag','la_shuffle']};
+function ramping(a){const st=S.settings.athletes[a];return a==='chris'&&!!(st&&st.ramp);}
+function cands(slot,a,tag){
+ if(ramping(a)&&RAMP[slot]){const r=RAMP[slot].map(id=>EXI[id]).filter(e=>e&&fits(e,a));if(r.length)return r;}
+ let c=EX.filter(e=>e.slots.includes(slot)&&fits(e,a));if(slot==='sport')c=c.filter(e=>e.tag===tag);return c;}
 function pick(slot,a,seed,used,tag,day,label){
  let c=cands(slot,a,tag).filter(e=>!used.has(e.id));
  if(a==='chris'&&label==='A1'&&c.some(e=>e.main))c=c.filter(e=>e.main);
@@ -633,14 +641,15 @@ function genSession(a,week,day){
  const st=S.settings.athletes[a];const tpl=DAYS[day===4?1:day];const vseed=st.seed+'|d'+day;
  const used=new Set();const tag=sportTag(a,day);const secs=[];
  const mk=(type,label,slot,i)=>{const key=type+'-'+label+'-'+i;const swapKey=st.block+'|'+day+'|'+key;let ex=null;const sw=st.swaps[swapKey];
-  if(sw&&EXI[sw]&&fits(EXI[sw],a)&&!used.has(sw))ex=EXI[sw];
+  if(sw&&EXI[sw]&&fits(EXI[sw],a)&&!used.has(sw)&&(!ramping(a)||!RAMP[slot]||RAMP[slot].includes(sw)))ex=EXI[sw];
   if(!ex)ex=pick(slot,a,vseed+'|'+key,used,tag,day,type==='str'?label:'');if(!ex)return null;used.add(ex.id);return{key,label,slot,ex,swapKey};};
  const prep=[];const fixed=a==='emma'?'p_rock':'p_9090';if(fits(EXI[fixed],a)){used.add(fixed);prep.push({key:'prep-0',label:'',slot:'prep',ex:EXI[fixed],swapKey:st.block+'|'+day+'|prep-0'});}
  for(let i=1;prep.length<4&&i<8;i++){const it=mk('prep','',  'prep',i);if(it)prep.push(it);else break;}
  secs.push({type:'prep',name:'Warm-up',items:prep});
  secs.push({type:'perf',name:'Performance',items:tpl.perf.map((p,i)=>mk('perf',p[0],p[1],i)).filter(Boolean)});
  secs.push({type:'str',name:'Strength',items:tpl.str.map((p,i)=>mk('str',p[0],p[1],i)).filter(Boolean)});
- if(a==='chris'||st.phase==='off'){const f=mk('fin','','condition',0);if(f)secs.push({type:'fin',name:'Finisher',items:[f]});}
+ if([...used].some(id=>/^sp_(push|march)$/.test(id)))used.add('cn_sled');
+ if((a==='chris'&&(day===1||day===3))||(a==='emma'&&st.phase==='off')){const f=mk('fin','','condition',0);if(f)secs.push({type:'fin',name:a==='chris'?'Finisher (optional)':'Finisher',items:[f]});}
  const cd=[];for(let i=0;cd.length<2&&i<6;i++){const it=mk('cool','','cooldown',i);if(it)cd.push(it);else break;}
  secs.push({type:'cool',name:'Cool-down',items:cd});
  return{title:tpl.title+(day===4?' (B)':''),secs,used,tag,day,week};
@@ -763,12 +772,13 @@ function renderToday(){
  const ct=a==='emma'?contacts(a,g):0;
  let h='<div class="card hero">'+(a==='emma'?CREST:'')+'<div class="spread"><div class="kicker">'+esc(PEOPLE[a].name)+' · Block '+st.block+' · Week '+ses.week+' · Day '+ses.day+'</div><span class="pill ac">'+esc(wk.n)+'</span></div>'+
   '<h2>'+esc(g.title)+'</h2><div class="muted small">'+esc(wk.d)+'</div>'+
-  '<div class="row" style="margin-top:10px">'+(ct?'<span class="pill">≈ '+ct+' foot contacts</span>':'')+'<span class="pill">'+(st.phase==='in'?'In-season':'Off-season')+'</span>'+(prev?'<span class="pill ok">Logged '+fmtDate(prev.date)+'</span>':'')+'</div>'+
+  '<div class="row" style="margin-top:10px">'+(ct?'<span class="pill">≈ '+ct+' foot contacts</span>':'')+'<span class="pill">'+(st.phase==='in'?'In-season':'Off-season')+'</span>'+(ramping(a)?'<span class="pill">Return-to-training</span>':'')+(prev?'<span class="pill ok">Logged '+fmtDate(prev.date)+'</span>':'')+'</div>'+
   '<div style="margin-top:10px"><select data-act="pick">'+opts+'</select></div></div>';
  h+=teamCard(a);
+ if(a==='chris')h+='<div class="card fuel"><b>Fuel first.</b> Have a small protein snack 60–90 min before training. Don’t lift heavy fasted. If it’s a low-appetite or queasy day, make it a rest day.</div>';
  h+='<div class="card" style="padding:10px 14px"><div class="restbar"><span class="small muted" style="flex:1">Rest timer</span><button class="btn sm" data-act="rest" data-s="60">60s</button><button class="btn sm" data-act="rest" data-s="90">90s</button><button class="btn sm" data-act="rest" data-s="120">2m</button><span class="t" id="restT">–</span></div></div>';
  g.secs.forEach((sc,si)=>{if(!sc.items.length)return;
-  const sub=sc.type==='perf'?'Fresh legs, full effort, full rest':sc.type==='str'?'Superset A1↔A2, then B1↔B2↔B3':sc.type==='prep'?'~8 min':sc.type==='fin'?'Hard but controlled':'~5 min';
+  const sub=sc.type==='perf'?'Fresh legs, full effort, full rest':sc.type==='str'?'Superset A1↔A2, then B1↔B2↔B3':sc.type==='prep'?'~8 min':sc.type==='fin'?(a==='chris'?'Skip it on hockey days':'Hard but controlled'):'~5 min';
   h+='<section class="sec"><div class="sec-h"><h3>'+esc(sc.name)+'</h3><span class="muted">'+sub+'</span></div>';
   sc.items.forEach(it=>{h+=sc.type==='prep'||sc.type==='cool'?renderCheck(a,ses,g,sc,it,d):renderItem(a,ses,g,sc,it,d);});
   h+='</section>';});
@@ -812,7 +822,7 @@ function renderPlan(){
  let h=personHero(a,'<div class="row" style="margin-top:10px"><span class="pill ac">Block '+st.block+'</span><span class="pill">'+doneN+' / '+list.length+' sessions done</span></div>');
  h+='<div class="card"><div class="kicker" style="margin-bottom:8px">Sessions per week</div><div class="seg" style="display:inline-flex">'+[2,3,4].map(n=>'<button data-act="days" data-n="'+n+'" class="'+(st.days===n?'on':'')+'">'+n+'</button>').join('')+'</div>'+
   '<div class="kicker" style="margin:14px 0 8px">Season</div><div class="seg" style="display:inline-flex"><button data-act="phase" data-p="in" class="'+(st.phase==='in'?'on':'')+'">In-season</button><button data-act="phase" data-p="off" class="'+(st.phase==='off'?'on':'')+'">Off-season</button></div>'+
-  '<div class="small muted" style="margin-top:8px">'+(st.phase==='in'?'In-season keeps jump and sprint volume flat across the block'+(a==='emma'?' and skips the finisher, since practices handle conditioning.':'.'):'Off-season adds a set to Performance in weeks 2–3'+(a==='emma'?' and adds a short finisher.':'.'))+'</div></div>';
+  '<div class="small muted" style="margin-top:8px">'+(st.phase==='in'?'In-season keeps jump and sprint volume flat across the block'+(a==='emma'?' and skips the finisher, since practices handle conditioning.':'.'):'Off-season adds a set to Performance in weeks 2–3'+(a==='emma'?' and adds a short finisher.':'.'))+'</div>'+(a==='chris'?'<div class="kicker" style="margin:14px 0 8px">Return-to-training</div><div class="seg" style="display:inline-flex"><button data-act="ramp" data-v="1" class="'+(st.ramp?'on':'')+'">On</button><button data-act="ramp" data-v="0" class="'+(!st.ramp?'on':'')+'">Off</button></div><div class="small muted" style="margin-top:8px">'+(st.ramp?'On: low jumps with step-downs, med-ball throws, sled pushes instead of sprints, and no hard cuts. Turn it off after 4–6 weeks, once lifting feels routine.':'Off: full plyos, sprints and agility are back in the plan.')+'</div>':'')+'</div>';
  h+='<div class="card"><div class="spread" style="margin-bottom:6px"><h3 style="font-size:18px">4-week block</h3><span class="small muted">Tap a session to open it</span></div>';
  for(let w=1;w<=4;w++){h+='<div class="wk"><div class="w">Week '+w+'<small>'+WEEKS[w].n+'</small></div><div class="chips">';
   list.filter(s=>s.week===w).forEach(s=>{const dn=isDone(a,s.key),isN=nx&&nx.key===s.key;h+='<button class="chip '+(dn?'done':'')+(isN?' next':'')+'" data-act="open" data-key="'+s.key+'">'+(dn?'✓ ':isN?'● ':'')+'Day '+s.day+'</button>';});
@@ -951,6 +961,7 @@ document.addEventListener('click',async ev=>{
  if(act==='save'){await saveSession();return;}
  if(act==='open'){S.sel[a]=b.dataset.key;S.tab='today';window.scrollTo(0,0);render();return;}
  if(act==='days'){S.settings.athletes[a].days=+b.dataset.n;S.sel[a]=null;render();saveSettings();return;}
+ if(act==='ramp'){S.settings.athletes[a].ramp=b.dataset.v==='1';render();saveSettings();toast(b.dataset.v==='1'?'Return-to-training on':'Full plan is back on');return;}
  if(act==='phase'){S.settings.athletes[a].phase=b.dataset.p;render();saveSettings();return;}
  if(act==='newblock'){
   const allDone=!nextSession(a);
