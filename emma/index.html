@@ -348,7 +348,7 @@ X('co_saw','TRX body saw','core',{eq:['trx'],rx:'3x8',cue:'Forearm plank with fe
 // ---------- strength: carry ----------
 X('ca_farmer','Farmer carry','carry',{any:['pb','kb'],d1:1,m:'load',rx:'2x40yd',cue:'Heaviest you can carry with tall posture. Weight = one hand.'}),
 X('ca_suitcase','Suitcase carry','carry core',{eq:['kb'],m:'load',rx:'2x20yd/side',cue:'One bell, don’t lean. Anti-side-bend core work.'}),
-X('ca_rack','KB front-rack carry','carry',{eq:['kb'],m:'load',rx:'2x40yd',cue:'Bell(s) at the chest, elbows in, breathe behind the brace.'}),
+X('ca_rack','Single KB front-rack carry','carry',{eq:['kb'],m:'load',rx:'1x40yd/side',cue:'One bell racked at the chest, one side per set. Stand tall and don’t lean away from the bell; that’s the core work.'}),
 X('ca_fat','Fat Gripz farmer carry','carry',{eq:['pb','fatgripz'],who:'chris',m:'load',rx:'2x40yd',cue:'Grip and forearms, which helps with stick handling.'}),
 X('sp_drag','Backward sled drag','carry',{out:1,eq:['sled'],m:'load',rx:'3x20yd',cue:'Small quick steps backward, knees stay bent. Easy on knees and builds quads.'}),
 // ---------- finisher ----------
@@ -362,6 +362,14 @@ X('cd_couch','Couch stretch','cooldown',{m:'check',rx:'1x60s/side',cue:'Back kne
 X('cd_frog','Frog / adductor rock','cooldown',{m:'check',rx:'1x10',cue:'Knees wide, rock hips back and forth slowly.'}),
 X('cd_lat',"Child's pose lat stretch",'cooldown',{m:'check',rx:'1x60s',cue:'Walk the hands to one side, breathe into the ribs.'}),
 X('cd_breath','Box breathing','cooldown',{m:'check',rx:'1x2min',cue:'4 in, 4 hold, 4 out, 4 hold. Downshift before leaving the garage.'}),
+// ---------- forearms (Chris accessory) ----------
+X('fa_wcurl','DB wrist curl','forearm',{who:'chris',eq:['pb'],m:'load',rx:'2x15',cue:'Forearms on the bench or thighs, palms up. Let the dumbbell roll to the fingertips, then curl it up.'}),
+X('fa_wext','DB wrist extension','forearm',{who:'chris',eq:['pb'],m:'load',rx:'2x15',cue:'Palms down, light weight. Lift the back of the hand toward the ceiling, slow on the way down.'}),
+X('fa_rev','Reverse curl','forearm',{who:'chris',any:['barbell','pb'],m:'load',rx:'2x12',cue:'Overhand grip, elbows pinned at your sides. Barbell or dumbbells. Builds the top of the forearm.'}),
+X('fa_hammer','Hammer curl','forearm',{who:'chris',eq:['pb'],m:'load',rx:'2x12',cue:'Thumbs up, elbows still. Squeeze the handle hard the whole set.'}),
+X('fa_pinch','Plate pinch hold','forearm',{who:'chris',eq:['bumpers'],m:'load',rx:'2x30s',unit:'s',cue:'Pinch a plate (or two smooth sides together) with your fingers and thumb. Hold for time. Log the plate weight.'}),
+X('fa_fathang','Fat Gripz bar hang','forearm',{who:'chris',eq:['rack','fatgripz'],m:'bw',rx:'2x30s',unit:'s',cue:'Fat Gripz on the pull-up bar, hang for time. Crushing grip for battles along the boards.'}),
+X('fa_pronate','DB pronation / supination','forearm',{who:'chris',eq:['pb'],m:'load',rx:'2x10/side',cue:'Hold one end of the handle like a hammer, elbow at 90°. Slowly rotate palm down, then palm up. Wrist strength for shooting and stick handling.'}),
 // ---------- off-day mobility ----------
 X('mb_ankle','Knee-to-wall ankle rocks','mob',{m:'check',rx:'2x10/side',cue:'Foot a few inches from the wall, drive the knee to the wall without the heel lifting. Inch back as it loosens.'}),
 X('mb_ir','Hip internal rotation lift-offs','mob',{m:'check',rx:'2x5/side',cue:'From 90/90, lift the back knee off the floor and hold 2 s. This is the range a goalie needs to get up from the butterfly.'}),
@@ -376,7 +384,15 @@ X('mb_sleeper','Sleeper stretch','mob',{who:'emma',m:'check',rx:'1x45s/side',cue
 X('mb_hang','Dead hang','mob',{eq:['rack'],m:'check',rx:'2x30s',cue:'Relax the shoulders up by the ears and let the spine decompress. Feet can touch the box if grip gives out.'})
 ];
 const EXI={};EX.forEach(e=>EXI[e.id]=e);
+['sq_dbfront','ul_rfess','ul_rev','ul_stepup','hi_rdl','ps_dbbench','ca_farmer','ca_fat','fa_wcurl','fa_wext','fa_hammer'].forEach(id=>{if(EXI[id])EXI[id].ph=1;});
 const HOW={
+fa_wcurl:{s:['Sit with forearms on your thighs or the bench, palms up, wrists just past the edge.','Let the dumbbell roll down to your fingertips.','Curl the fingers, then the wrist, all the way up. Slow and controlled.'],q:'dumbbell wrist curl'},
+fa_wext:{s:['Same setup as the wrist curl, but palms down.','Lower the back of the hand toward the floor.','Lift it as high as you can. Go light; this side is weaker.'],q:'dumbbell wrist extension'},
+fa_rev:{s:['Hold a barbell or dumbbells with an overhand grip, palms facing back.','Keep the elbows pinned at your sides.','Curl up, then lower slowly for 2–3 seconds.'],q:'reverse curl forearms'},
+fa_hammer:{s:['Hold dumbbells at your sides with your thumbs pointing forward.','Curl up without the elbows moving forward.','Lower slowly. Squeeze the handles the whole time.'],q:'hammer curl'},
+fa_pinch:{s:['Stand a plate on its edge, or put two plates together smooth sides out.','Pinch it with the fingers on one side and the thumb on the other, then stand up.','Hold for the time. Switch hands each set if using one plate.'],q:'plate pinch grip hold'},
+fa_fathang:{s:['Put Fat Gripz on the pull-up bar where your hands go.','Grab them and hang with straight arms, shoulders engaged.','Hold for the time. Drop to a box if the grip gives out early.'],q:'fat gripz dead hang'},
+fa_pronate:{s:['Sit with your forearm on your thigh, elbow at 90°, holding one end of a dumbbell handle.','Slowly rotate so the palm faces down, then back up so it faces up.','Choke up on the handle to make it easier. Smooth, no jerking.'],q:'dumbbell pronation supination forearm'},
 mb_ankle:{s:['Kneel in a half-lunge facing a wall, front toes a few inches from it.','Drive the front knee forward to touch the wall. Keep the heel down.','If it is easy, slide the foot back a little. Work up to about 4–5 inches.'],q:'knee to wall ankle mobility'},
 mb_ir:{s:['Sit in 90/90: front leg bent in front, back leg bent to the side.','Keep the hips square and sit tall.','Lift the back knee off the floor and hold 2 seconds, then lower slowly.'],q:'90 90 hip internal rotation lift off'},
 mb_adductor:{s:['Kneel on one knee, the other leg straight out to the side, foot flat.','Hands on the floor, back flat.','Rock the hips back toward the heel until you feel the inner thigh, then forward. Slow.'],q:'half kneeling adductor rock'},
@@ -489,7 +505,7 @@ co_hang:{s:['Hang from the pull-up bar.','Curl your knees up toward your chest b
 co_saw:{s:['Feet in the TRX foot cradles, forearms on the floor in a plank.','Rock your body forward and back from the shoulders like a saw.','Keep your hips level and abs tight.'],q:'TRX body saw'},
 ca_farmer:{s:['Pick up a heavy dumbbell or kettlebell in each hand.','Stand tall: shoulders back, abs braced.','Walk with short, quick steps for the distance. Log the weight of one hand.'],q:'farmer carry'},
 ca_suitcase:{s:['Hold ONE kettlebell in one hand at your side.','Walk tall without leaning toward or away from the weight.','Switch hands for the way back.'],q:'suitcase carry'},
-ca_rack:{s:['Clean the kettlebell(s) up to the front-rack position (resting on the forearm at the chest).','Elbows tucked, stand tall.','Walk the distance, breathing behind the brace.'],q:'kettlebell front rack carry'},
+ca_rack:{s:['Clean one kettlebell up to the front-rack position (resting on the forearm at the chest).','Elbow tucked, shoulders level, stand tall without leaning away from the bell.','Walk the full distance on one side, then do the next set on the other side. Breathe behind the brace.'],q:'kettlebell front rack carry'},
 ca_fat:{s:['Put Fat Gripz on the dumbbell handles.','Pick them up and walk tall like a farmer carry.','Grip is the limiter, so it trains hand and forearm strength.'],q:'fat gripz farmers walk'},
 sp_drag:{s:['Attach the strap to the sled and hold the handles at your hips, facing the sled.','Walk backward with short, quick steps, knees bent and chest up.','Keep tension on the strap the whole way. Burns the quads, easy on the knees.'],q:'backward sled drag'},
 cn_ski:{s:['Stand close to the SkiErg, handles overhead.','Pull down using your lats and abs while hinging at the hips, finishing with hands past your hips.','Drive the hips back up and reach tall again. Work hard for the time, easy for the rest. Log meters.'],q:'concept2 skierg technique'},
@@ -558,7 +574,7 @@ const NOTES={
   '<b>Groin & hips:</b> Copenhagens and hip mobility every week. Adductor strains are among the most common hockey injuries.',
   '<b>Barbell squat & bench</b> only appear once spotter arms or safety straps are ticked in Gear. Until then you get DB/KB versions.',
   '<b>Return-to-training (first 4–6 weeks):</b> low jumps you step down from, med-ball throws, sled pushes instead of sprints, no hard cuts. Joints and tendons adapt slower than muscle, and slower still in a calorie deficit. Switch it off in Plan when lifting feels routine.',
-  '<b>Hockey:</b> one beer-league game, Sundays, all year. It counts as a conditioning session. Train Mon/Wed/Fri and keep Saturday off or easy.',
+  '<b>Hockey:</b> one beer-league game, Sundays, all year. It counts as a conditioning session. Train Tue/Thu/Sat. Saturday skips the finisher. Monday after the late game is a rest day.',
   '<b>Finisher is optional:</b> 1–2 times a week (Days 1 and 3). Skip it if you’re beat up. Strength protects muscle; conditioning can wait.',
   '<b>Fuel first:</b> a small protein snack 60–90 min before training, and don’t lift heavy fasted. In a deficit, holding your strength steady is a win. Expect the 5-rep tests to move after about 8 weeks.'
  ]
@@ -711,8 +727,13 @@ function genSession(a,week,day){
  secs.push({type:'prep',name:'Warm-up',items:prep});
  secs.push({type:'perf',name:'Performance',items:tpl.perf.map((p,i)=>mk('perf',p[0],p[1],i)).filter(Boolean)});
  secs.push({type:'str',name:'Strength',items:tpl.str.map((p,i)=>mk('str',p[0],p[1],i)).filter(Boolean)});
+ if(a==='chris'){const pref={1:['fa_rev','fa_pinch'],2:['fa_wcurl','fa_wext'],3:['fa_hammer','fa_fathang'],4:['fa_pronate','fa_pinch']}[day]||[];
+  const fa=['C1','C2'].map((l,i)=>{const key='fa-'+l+'-'+i,swapKey=st.block+'|'+day+'|'+key,sw=st.swaps[swapKey];let id=null;
+   if(sw&&EXI[sw]&&fits(EXI[sw],a)&&!used.has(sw))id=sw;else if(pref[i]&&EXI[pref[i]]&&fits(EXI[pref[i]],a)&&!used.has(pref[i]))id=pref[i];
+   if(!id)return mk('fa',l,'forearm',i);used.add(id);return{key,label:l,slot:'forearm',ex:EXI[id],swapKey};}).filter(Boolean);
+  if(fa.length)secs.push({type:'fa',name:'Forearms (accessory)',items:fa});}
  if([...used].some(id=>/^sp_(push|march)$/.test(id)))used.add('cn_sled');
- if((a==='chris'&&(day===1||day===3))||(a==='emma'&&st.phase==='off')){const f=mk('fin','','condition',0);if(f)secs.push({type:'fin',name:a==='chris'?'Finisher (optional)':'Finisher',items:[f]});}
+ if((a==='chris'&&(day===1||day===2))||(a==='emma'&&st.phase==='off')){const f=mk('fin','','condition',0);if(f)secs.push({type:'fin',name:a==='chris'?'Finisher (optional)':'Finisher',items:[f]});}
  const cd=[];for(let i=0;cd.length<2&&i<6;i++){const it=mk('cool','','cooldown',i);if(it)cd.push(it);else break;}
  secs.push({type:'cool',name:'Cool-down',items:cd});
  return{title:tpl.title+(day===4?' (B)':''),secs,used,tag,day,week};
@@ -721,11 +742,13 @@ function unitOf(ex,reps){if(ex.unit)return ex.unit;if(/\d\s*s(\/side)?$/.test(re
 function itemRx(a,secType,ex,week){
  const st=S.settings.athletes[a];const base=ex.rx[a==='emma'?'e':'c'];const m=/^(\d+)x(.+)$/.exec(base);
  if(!m)return{sets:1,reps:base,text:base,target:null,unit:'reps',side:false};
- let s=+m[1];const reps=m[2];
+ let s=+m[1];let reps=m[2];
  if(secType==='str'){if(week===2||week===3)s+=1;if(week===4)s=Math.max(2,s-1);s=Math.min(s,a==='emma'?4:5);}
  else if(secType==='perf'){if((st.phase==='off'||a==='chris')&&(week===2||week===3))s+=1;if(week===4)s=Math.max(2,s-1);}
  else if(secType==='fin'){if(week===3)s+=1;if(week===4)s=Math.max(3,s-2);}
- const unit=unitOf(ex,reps);const side=/\/side/.test(reps);const t=parseInt(reps,10);
+ let unit=unitOf(ex,reps);let reps2=reps;
+ if(unit==='yd'&&garageOnly()){const y=parseInt(reps,10);if(isFinite(y)){const n=Math.max(1,Math.round(y*0.9144/10));reps2=reps.replace(/^\d+yd/,n+(n>1?' laps':' lap'));unit='laps';}}
+ const side=/\/side/.test(reps);const t=parseInt(reps2,10);reps=reps2;
  return{sets:s,reps,text:s+' × '+reps,target:isFinite(t)&&!ex.unit?t:null,unit,side};
 }
 function contacts(a,g){let n=0;g.secs.forEach(sc=>{if(sc.type!=='perf')return;sc.items.forEach(it=>{if(!(/^pl_/.test(it.ex.id)||it.ex.id==='la_hurdle'))return;const r=itemRx(a,'perf',it.ex,g.week);if(r.unit==='reps'&&r.target)n+=r.sets*r.target*(r.side?2:1);});});return n;}
@@ -737,9 +760,29 @@ function dayTitle(d){return d===4?DAYS[1].title+' (B)':DAYS[d].title;}
 /* ---------- load suggestions ---------- */
 function lastFor(a,exId){const ls=S.logs.filter(l=>l.athlete===a).sort((x,y)=>(y.ts||0)-(x.ts||0));for(const l of ls){const it=l.items.find(i=>i.exId===exId&&Array.isArray(i.sets)&&i.sets.some(s=>num(s.w)>0));if(it)return{it,log:l};}return null;}
 function incFor(ex,top){if(ex.eq.includes('sled'))return 10;if(ex.eq.includes('kb')){const k=kbSizes().find(s=>s>top);return k?k-top:0;}return 5;}
+const CAP={sq_back:200,sq_front:160,sq_box:185,hi_dead:210,hi_bbrdl:155,ps_bench:155,pu_bbrow:135};
+function histFor(a,exId){return S.logs.filter(l=>l.athlete===a).map(l=>{const it=l.items.find(i=>i.exId===exId&&Array.isArray(i.sets)&&i.sets.some(s=>num(s.w)>0));return it?{top:Math.max(...it.sets.map(s=>num(s.w)||0)),date:l.date,ts:l.ts||0,rpe:l.rpe}:null;}).filter(Boolean).sort((x,y)=>y.ts-x.ts);}
+function rampSuggest(a,ex,rx,week,L){
+ const bb=ex.eq.includes('barbell')&&!ex.eq.includes('landmine'),cap=CAP[ex.id];
+ if(!L){if(bb)return{w:45,text:'Return-to-training: empty bar (45 lb). Every rep should feel easy, RPE 5–6.'};
+  if(ex.eq.includes('landmine'))return{w:'',text:'Return-to-training: just the bar in the landmine to start.'};
+  if(ex.eq.includes('sled'))return{w:0,text:'Return-to-training: empty sled to start.'};
+  if(ex.slots.includes('carry'))return{w:'',text:'Return-to-training: go light, a weight you could carry twice as far.'};
+  return{w:'',text:'Return-to-training: go light, a weight you could do 10+ reps with. RPE 5–6.'};}
+ const sets=L.it.sets.filter(s=>num(s.w)>0);const top=Math.max(...sets.map(s=>num(s.w)));const tgt=num(L.it.target);
+ const hit=tgt?sets.length>=1&&sets.every(s=>(num(s.v)||0)>=tgt):false;
+ if(week===4){const w=Math.max(5,Math.round(top*0.8/5)*5);return{w,text:'Deload: ~80% of last time ('+top+' lb) → '+w+' lb'};}
+ if(!hit)return{w:top,text:'Last: '+top+' lb. Repeat until every set hits '+(tgt||'the target')+' with good form.'};
+ if(L.log.rpe&&L.log.rpe>=8)return{w:top,text:'Last: '+top+' lb, but the session felt hard (RPE '+L.log.rpe+'). Hold here.'};
+ const h=histFor(a,ex.id);if(h.length>1&&h[0].top>h[1].top&&(new Date(h[0].date+'T12:00')-new Date(h[1].date+'T12:00'))/864e5<6)return{w:top,text:'Last: '+top+' lb. You went up this week already, so hold it here.'};
+ if(cap&&top>=cap)return{w:cap,text:'Block 1 ceiling is '+cap+' lb. Stay here and keep reps clean until return-to-training is off.'};
+ let inc=ex.eq.includes('kb')&&!ex.eq.includes('pb')?incFor(ex,top):5;if(!inc)return{w:top,text:'Last: '+top+' lb, all reps ✓. Heaviest bell, so add reps or slow down.'};
+ let w=top+inc;if(cap&&w>cap)w=cap;return{w,text:'Last: '+top+' lb, all reps ✓ → '+w+' lb. Small jumps this block.'};
+}
 function suggest(a,ex,rx,week){
  if(ex.m!=='load')return null;
  const L=lastFor(a,ex.id);
+ if(ramping(a)&&!ex.fixed)return rampSuggest(a,ex,rx,week,L);
  if(ex.fixed){let w=a==='emma'?10:20;if(L){w=Math.max(...L.it.sets.map(s=>num(s.w)||0))||w;}return{w,text:''};}
  if(!L)return{w:'',text:a==='emma'?'First time: pick a weight she can move for every rep with 2–3 left in the tank.':'First time: pick a weight you could do ~3 more reps with (RPE 7).'};
  const sets=L.it.sets.filter(s=>num(s.w)>0);const top=Math.max(...sets.map(s=>num(s.w)));const tgt=num(L.it.target);
@@ -847,7 +890,7 @@ function renderToday(){
  if(a==='chris'&&!mob)h+='<div class="card fuel"><b>Fuel first.</b> Have a small protein snack 60–90 min before training. Don’t lift heavy fasted. If it’s a low-appetite or queasy day, make it a rest day.</div>';
  if(!mob)h+='<div class="card" style="padding:10px 14px"><div class="restbar"><span class="small muted" style="flex:1">Rest timer</span><button class="btn sm" data-act="rest" data-s="60">60s</button><button class="btn sm" data-act="rest" data-s="90">90s</button><button class="btn sm" data-act="rest" data-s="120">2m</button><span class="t" id="restT">–</span></div></div>';
  g.secs.forEach((sc,si)=>{if(!sc.items.length)return;
-  const sub=sc.type==='perf'?'Fresh legs, full effort, full rest':sc.type==='str'?'Superset A1↔A2, then B1↔B2↔B3':sc.type==='prep'?'~8 min':sc.type==='fin'?(a==='chris'?'Skip it if you’re beat up':'Hard but controlled'):sc.type==='mob'?'~12 min':'~5 min';
+  const sub=sc.type==='perf'?'Fresh legs, full effort, full rest':sc.type==='str'?'Superset A1↔A2, then B1↔B2↔B3'+(ramping(a)?' · RPE 5–6 this block':''):sc.type==='prep'?'~8 min':sc.type==='fin'?(a==='chris'?'Skip it if you’re beat up':'Hard but controlled'):sc.type==='fa'?'~5 min · back-to-back, 45 s rest':sc.type==='mob'?'~12 min':'~5 min';
   h+='<section class="sec"><div class="sec-h"><h3>'+esc(sc.name)+'</h3><span class="muted">'+sub+'</span></div>'+(sc.type==='str'?'<div style="padding:0 14px 6px">'+rpeHelp('set')+'</div>':'');
   sc.items.forEach(it=>{h+=it.ex.m==='check'?renderCheck(a,ses,g,sc,it,d):renderItem(a,ses,g,sc,it,d);});
   h+='</section>';});
@@ -870,14 +913,14 @@ function unitLabel(u){return u==='s'?'sec':u==='reps'?'reps':u;}
 function renderItem(a,ses,g,sc,it,d){
  const ex=it.ex,rx=itemRx(a,sc.type,ex,ses.week),di=d.items[it.key];const sg=suggest(a,ex,rx,ses.week);
  const load=ex.m==='load';const ul=unitLabel(rx.unit)+(rx.side&&rx.unit==='reps'?'/side':'');
- let h='<div class="ex"><div class="exh">'+(it.label?'<div class="lbl">'+esc(it.label)+'</div>':'')+'<div style="flex:1;min-width:0"><div class="exn">'+esc(ex.name)+'</div><div class="rx">'+esc(rx.text)+'</div></div></div>';
+ let h='<div class="ex"><div class="exh">'+(it.label?'<div class="lbl">'+esc(it.label)+'</div>':'')+'<div style="flex:1;min-width:0"><div class="exn">'+esc(ex.name)+'</div><div class="rx">'+esc(rx.text)+(ex.ph&&load?' · weight is per hand':'')+(rx.unit==='laps'?' · 1 lap = to the back wall and back':'')+'</div></div></div>';
  if(ex.cue)h+='<div class="cue">'+esc(ex.cue)+'</div>';
  h+=howHtml(ex);
  if(sg&&sg.text)h+='<div class="sug">'+esc(sg.text)+'</div>';
  h+='<div class="sets">';
  (di.sets||[]).forEach((s,i)=>{
   h+='<div class="set'+(load?'':' nw')+'"><span class="n">Set '+(i+1)+'</span>'+
-   (load?'<div class="fld"><input type="number" inputmode="decimal" step="any" data-f="w" data-k="'+it.key+'" data-i="'+i+'" value="'+esc(s.w)+'" placeholder="wt"><span>lb</span></div>':'')+
+   (load?'<div class="fld"><input type="number" inputmode="decimal" step="any" data-f="w" data-k="'+it.key+'" data-i="'+i+'" value="'+esc(s.w)+'" placeholder="wt"><span>'+(ex.ph?'lb/hand':'lb')+'</span></div>':'')+
    '<div class="fld"><input type="number" inputmode="decimal" step="any" data-f="v" data-k="'+it.key+'" data-i="'+i+'" value="'+esc(s.v)+'" placeholder="'+esc(ul)+'"><span>'+esc(ul)+'</span></div>'+
    '<button class="chk '+(s.done?'on':'')+'" data-act="sdone" data-k="'+it.key+'" data-i="'+i+'">✓</button></div>';});
  h+='</div><div class="tools"><button class="btn sm ghost" data-act="addset" data-k="'+it.key+'">+ set</button>'+((di.sets||[]).length>1?'<button class="btn sm ghost" data-act="rmset" data-k="'+it.key+'">− set</button>':'')+swapSelect(a,g,it)+'</div></div>';
@@ -891,7 +934,7 @@ function renderPlan(){
  let h=personHero(a,'<div class="row" style="margin-top:10px"><span class="pill ac">Block '+st.block+'</span><span class="pill">'+doneN+' / '+list.length+' sessions done</span></div>');
  h+='<div class="card"><div class="kicker" style="margin-bottom:8px">Sessions per week</div><div class="seg" style="display:inline-flex">'+[2,3,4].map(n=>'<button data-act="days" data-n="'+n+'" class="'+(st.days===n?'on':'')+'">'+n+'</button>').join('')+'</div>'+
   (a==='emma'?'<div class="kicker" style="margin:14px 0 8px">Season</div><div class="seg" style="display:inline-flex"><button data-act="phase" data-p="in" class="'+(st.phase==='in'?'on':'')+'">In-season</button><button data-act="phase" data-p="off" class="'+(st.phase==='off'?'on':'')+'">Off-season</button></div>'+
-  '<div class="small muted" style="margin-top:8px">'+(st.phase==='in'?'In-season keeps jump and sprint volume flat across the block'+(a==='emma'?' and skips the finisher, since practices handle conditioning.':'.'):'Off-season adds a set to Performance in weeks 2–3'+(a==='emma'?' and adds a short finisher.':'.'))+'</div>':'<div class="kicker" style="margin:14px 0 8px">Weekly schedule</div><div class="small">'+({2:'Tue · Thu',3:'Mon · Wed · Fri',4:'Mon · Tue · Thu · Fri'}[st.days])+' &nbsp;·&nbsp; <b>Sun: beer league</b></div><div class="small muted" style="margin-top:6px">One game a week counts as a conditioning day, so the plan runs year-round with normal progression. Keep Saturday off or easy so your legs are fresh for Sunday.</div>')+(a==='chris'?'<div class="kicker" style="margin:14px 0 8px">Return-to-training</div><div class="seg" style="display:inline-flex"><button data-act="ramp" data-v="1" class="'+(st.ramp?'on':'')+'">On</button><button data-act="ramp" data-v="0" class="'+(!st.ramp?'on':'')+'">Off</button></div><div class="small muted" style="margin-top:8px">'+(st.ramp?'On: low jumps with step-downs, med-ball throws, sled pushes instead of sprints, and no hard cuts. Turn it off after 4–6 weeks, once lifting feels routine.':'Off: full plyos, sprints and agility are back in the plan.')+'</div>':'')+'</div>';
+  '<div class="small muted" style="margin-top:8px">'+(st.phase==='in'?'In-season keeps jump and sprint volume flat across the block'+(a==='emma'?' and skips the finisher, since practices handle conditioning.':'.'):'Off-season adds a set to Performance in weeks 2–3'+(a==='emma'?' and adds a short finisher.':'.'))+'</div>':'<div class="kicker" style="margin:14px 0 8px">Weekly schedule</div><div class="small">'+({2:'Tue · Thu',3:'Tue · Thu · Sat',4:'Tue · Wed · Fri · Sat'}[st.days])+' &nbsp;·&nbsp; <b>Sun: beer league</b> &nbsp;·&nbsp; <b>Mon: off</b></div><div class="small muted" style="margin-top:6px">One game a week counts as a conditioning day, so the plan runs year-round with normal progression. Monday is a rest day after the late game; do the off-day mobility if you feel like moving. Saturday’s session skips the finisher so your legs are good for Sunday.</div>')+(a==='chris'?'<div class="kicker" style="margin:14px 0 8px">Return-to-training</div><div class="seg" style="display:inline-flex"><button data-act="ramp" data-v="1" class="'+(st.ramp?'on':'')+'">On</button><button data-act="ramp" data-v="0" class="'+(!st.ramp?'on':'')+'">Off</button></div><div class="small muted" style="margin-top:8px">'+(st.ramp?'On: low jumps with step-downs, med-ball throws, sled or erg work instead of sprints, and no hard cuts. Lifting starts at the empty bar, adds at most 5 lb a week per lift, and won’t suggest more than about half your old maxes (squat 200, deadlift 210, bench 155). Turn it off when this block is done and lifting feels routine.':'Off: full plyos, sprints and agility are back in the plan.')+'</div>':'')+'</div>';
  h+='<div class="card"><div class="spread" style="margin-bottom:6px"><h3 style="font-size:18px">4-week block</h3><span class="small muted">Tap a session to open it</span></div>';
  for(let w=1;w<=4;w++){h+='<div class="wk"><div class="w">Week '+w+'<small>'+WEEKS[w].n+'</small></div><div class="chips">';
   list.filter(s=>s.week===w).forEach(s=>{const dn=isDone(a,s.key),isN=nx&&nx.key===s.key;h+='<button class="chip '+(dn?'done':'')+(isN?' next':'')+'" data-act="open" data-key="'+s.key+'">'+(dn?'✓ ':isN?'● ':'')+'Day '+s.day+'</button>';});
@@ -960,7 +1003,7 @@ function renderProgress(){
  else{const sel=exIds.includes(S.liftSel[a])?S.liftSel[a]:exIds[0];
   const pts=mine.slice().reverse().map(l=>{const it=l.items.find(i=>i.exId===sel);if(!it||!Array.isArray(it.sets))return null;const ws=it.sets.map(s=>num(s.w)).filter(x=>x>0);if(!ws.length)return null;
    const top=Math.max(...ws);const reps=it.sets.filter(s=>num(s.w)===top).map(s=>num(s.v)||0);return{x:fmtDate(l.date),y:top,r:Math.max(...reps),date:l.date,vol:it.sets.reduce((t,s)=>t+(num(s.w)||0)*(num(s.v)||0),0)};}).filter(Boolean);
-  h+='<select data-act="liftsel" style="margin-top:8px">'+exIds.map(id=>'<option value="'+id+'"'+(id===sel?' selected':'')+'>'+esc(EXI[id].name)+'</option>').join('')+'</select>';
+  h+='<select data-act="liftsel" style="margin-top:8px">'+exIds.map(id=>'<option value="'+id+'"'+(id===sel?' selected':'')+'>'+esc(EXI[id].name)+(EXI[id].ph?' (per hand)':'')+'</option>').join('')+'</select>';
   h+='<div class="small muted" style="margin:8px 0 2px">Top-set weight (lb)</div>'+lineChart(pts,'lb');
   h+='<table class="t" style="margin-top:8px"><tr><th>Date</th><th>Top set</th><th>Volume</th></tr>'+pts.slice(-6).reverse().map(p=>'<tr><td>'+p.x+'</td><td>'+p.y+' lb × '+p.r+'</td><td>'+Math.round(p.vol).toLocaleString()+' lb</td></tr>').join('')+'</table>';}
  h+='</div>';
