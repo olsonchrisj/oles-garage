@@ -222,7 +222,6 @@ const EQUIP=[
  {id:'abmat',name:'Rogue AB-2 AbMat',own:true},
  {id:'roller',name:'Foam roller + massage ball',own:true},
  {id:'fatgripz',name:'Fat Gripz',own:true},
- {id:'sauna',name:'Sauna at the house',own:true},
  {id:'slamball',name:'Slam balls',own:false},
  {id:'hurdles',name:'Mini hurdles',own:false},
  {id:'bella',name:'15 kg Bella Bar',own:false},
@@ -374,8 +373,7 @@ X('mb_tspine','Open books','mob',{m:'check',rx:'2x8/side',cue:'On your side, kne
 X('mb_thread','Thread the needle','mob',{m:'check',rx:'2x6/side',cue:'Hands and knees. Slide one arm under the other and reach, then open it to the ceiling.'}),
 X('mb_wall','Wall slides','mob',{m:'check',rx:'2x10',cue:'Back, head and arms on the wall. Slide up without the low back arching or arms coming off.'}),
 X('mb_sleeper','Sleeper stretch','mob',{who:'emma',m:'check',rx:'1x45s/side',cue:'Lie on the shooting-side shoulder, elbow at 90°. Gently press the hand toward the floor. Mild stretch only.'}),
-X('mb_hang','Dead hang','mob',{eq:['rack'],m:'check',rx:'2x30s',cue:'Relax the shoulders up by the ears and let the spine decompress. Feet can touch the box if grip gives out.'}),
-X('rc_sauna','Sauna','sauna',{eq:['sauna'],m:'check',rx:{e:'1x10 min',c:'2x12–15 min'},cue:''})
+X('mb_hang','Dead hang','mob',{eq:['rack'],m:'check',rx:'2x30s',cue:'Relax the shoulders up by the ears and let the spine decompress. Feet can touch the box if grip gives out.'})
 ];
 const EXI={};EX.forEach(e=>EXI[e.id]=e);
 const HOW={
@@ -390,7 +388,6 @@ mb_thread:{s:['Start on hands and knees.','Slide one arm under the other, palm u
 mb_wall:{s:['Stand with your back flat to the wall, arms in a goalpost shape on the wall.','Slide the arms up overhead.','Keep the low back, elbows and wrists touching the wall. Stop where they start to lift.'],q:'wall slides shoulder mobility'},
 mb_sleeper:{s:['Lie on the shooting-side shoulder, upper arm straight out from the body, elbow bent 90°.','Use the other hand to gently press the forearm toward the floor.','Mild stretch only, never pain in the front of the shoulder.'],q:'sleeper stretch'},
 mb_hang:{s:['Grab the pull-up bar with a shoulder-width grip.','Let the body hang and relax the shoulders up.','Breathe slowly. Put the feet on a box if the grip gives out.'],q:'dead hang shoulder'},
-rc_sauna:{s:['After training, not before. Shower and drink water first.','Sit on the lower bench if it feels too hot.','Get out right away if you feel dizzy, sick or a headache. Cool down slowly and drink water after.'],q:'sauna after workout'},
 pl_slb_g:{s:['Stand on one leg at one end of the garage.','Bound forward onto the other leg, then again, 3 bounds total.','Stick the last landing for two counts: knee over toes, hips back. Walk back and switch the starting leg.'],q:'single leg bound stick'},
 sp_fall_g:{s:['Stand tall with at least 5 m of clear floor ahead.','Lean forward from the ankles until you have to step.','Take 3 explosive steps, then brake. Leave a couple of meters before the wall. Walk back and rest fully.'],q:'falling start sprint drill'},
 ag_box_g:{s:['Set 4 markers in a 3 m square.','From corner 1: sprint to 2, shuffle to 3, backpedal to 4, shuffle back to 1.','Decelerate hard and low at every corner. Next rep goes the other direction.'],q:'4 cone box drill'},
@@ -699,10 +696,9 @@ function pick(slot,a,seed,used,tag,day,label){
 function sportTag(a,day){return a==='chris'?'hockey':(day===2?'goalie':'lax');}
 const MOB={emma:[['p_roll','mb_ankle','p_9090','mb_ir','mb_adductor','mb_butterfly','cd_couch','cd_breath'],['p_roll','mb_tspine','mb_thread','mb_wall','mb_sleeper','mb_hang','cd_frog','mb_pigeon']],
  chris:[['p_roll','mb_ankle','p_9090','mb_deep','mb_adductor','cd_couch','mb_pigeon','cd_breath'],['p_roll','mb_tspine','mb_thread','mb_hang','mb_ankle','p_cossack','mb_wall','cd_breath']]};
-function saunaSec(a){const e=EXI.rc_sauna;if(!fits(e,a))return null;return{type:'sauna',name:'Sauna (optional)',items:[{key:'sauna-0',label:'',slot:'sauna',ex:e,swapKey:''}]};}
 function genMob(a){const n=S.logs.filter(l=>l.athlete===a&&l.key==='mob').length;const ids=MOB[a][n%2].filter(id=>EXI[id]&&fits(EXI[id],a));
  const secs=[{type:'mob',name:n%2?'Upper back, shoulders + hips':'Hips, groin + ankles',items:ids.map((id,i)=>({key:'mob-'+i,label:'',slot:'mob',ex:EXI[id],swapKey:''}))}];
- const sa=saunaSec(a);if(sa)secs.push(sa);return{title:'Off-day mobility',secs,used:new Set(ids),tag:'',day:0,week:1};}
+ return{title:'Off-day mobility',secs,used:new Set(ids),tag:'',day:0,week:1};}
 function sesGen(a,ses){return ses.mob?genMob(a):genSession(a,ses.week,ses.day);}
 function genSession(a,week,day){
  const st=S.settings.athletes[a];const tpl=DAYS[day===4?1:day];const vseed=st.seed+'|d'+day;
@@ -719,7 +715,6 @@ function genSession(a,week,day){
  if((a==='chris'&&(day===1||day===3))||(a==='emma'&&st.phase==='off')){const f=mk('fin','','condition',0);if(f)secs.push({type:'fin',name:a==='chris'?'Finisher (optional)':'Finisher',items:[f]});}
  const cd=[];for(let i=0;cd.length<2&&i<6;i++){const it=mk('cool','','cooldown',i);if(it)cd.push(it);else break;}
  secs.push({type:'cool',name:'Cool-down',items:cd});
- const sa=saunaSec(a);if(sa)secs.push(sa);
  return{title:tpl.title+(day===4?' (B)':''),secs,used,tag,day,week};
 }
 function unitOf(ex,reps){if(ex.unit)return ex.unit;if(/\d\s*s(\/side)?$/.test(reps)||/\ds\//.test(reps))return 's';if(/yd/.test(reps))return 'yd';if(/min/.test(reps))return 'min';if(/\dm(\/side)?$/.test(reps))return 'm';return 'reps';}
@@ -852,7 +847,7 @@ function renderToday(){
  if(a==='chris'&&!mob)h+='<div class="card fuel"><b>Fuel first.</b> Have a small protein snack 60–90 min before training. Don’t lift heavy fasted. If it’s a low-appetite or queasy day, make it a rest day.</div>';
  if(!mob)h+='<div class="card" style="padding:10px 14px"><div class="restbar"><span class="small muted" style="flex:1">Rest timer</span><button class="btn sm" data-act="rest" data-s="60">60s</button><button class="btn sm" data-act="rest" data-s="90">90s</button><button class="btn sm" data-act="rest" data-s="120">2m</button><span class="t" id="restT">–</span></div></div>';
  g.secs.forEach((sc,si)=>{if(!sc.items.length)return;
-  const sub=sc.type==='perf'?'Fresh legs, full effort, full rest':sc.type==='str'?'Superset A1↔A2, then B1↔B2↔B3':sc.type==='prep'?'~8 min':sc.type==='fin'?(a==='chris'?'Skip it if you’re beat up':'Hard but controlled'):sc.type==='mob'?'~12 min':sc.type==='sauna'?(a==='chris'?'After training, not before':'10 min max'):'~5 min';
+  const sub=sc.type==='perf'?'Fresh legs, full effort, full rest':sc.type==='str'?'Superset A1↔A2, then B1↔B2↔B3':sc.type==='prep'?'~8 min':sc.type==='fin'?(a==='chris'?'Skip it if you’re beat up':'Hard but controlled'):sc.type==='mob'?'~12 min':'~5 min';
   h+='<section class="sec"><div class="sec-h"><h3>'+esc(sc.name)+'</h3><span class="muted">'+sub+'</span></div>'+(sc.type==='str'?'<div style="padding:0 14px 6px">'+rpeHelp('set')+'</div>':'');
   sc.items.forEach(it=>{h+=it.ex.m==='check'?renderCheck(a,ses,g,sc,it,d):renderItem(a,ses,g,sc,it,d);});
   h+='</section>';});
@@ -867,10 +862,8 @@ function swapSelect(a,g,it){
  const c=cands(it.slot,a,g.tag).filter(e=>e.id===it.ex.id||!g.used.has(e.id));if(c.length<2)return '';
  return '<select class="mini" data-act="swap" data-sk="'+esc(it.swapKey)+'" aria-label="Swap exercise">'+c.map(e=>'<option value="'+e.id+'"'+(e.id===it.ex.id?' selected':'')+'>'+(e.id===it.ex.id?'⇄ Swap: ':'')+esc(e.name)+'</option>').join('')+'</select>';
 }
-const SAUNA={emma:'Lower bench, 10 minutes max, with an adult home. Get out right away if dizzy, sick or headachy. Water before and after.',
- chris:'After training, never before. Two rounds with a cool shower or 5 min sitting outside between. 16–24 oz of water with electrolytes after. Skip it on a low-appetite or queasy day, or if you’ve been drinking.'};
 function renderCheck(a,ses,g,sc,it,d){
- const di=d.items[it.key]||{};const rx=itemRx(a,sc.type,it.ex,ses.week);if(it.ex.id==='rc_sauna')it={...it,ex:{...it.ex,cue:SAUNA[a]}};
+ const di=d.items[it.key]||{};const rx=itemRx(a,sc.type,it.ex,ses.week);
  return '<div class="checkrow"><button class="chk '+(di.done?'on':'')+'" data-act="cdone" data-k="'+it.key+'">✓</button><div class="grow"><div class="exn">'+esc(it.ex.name)+' <span class="muted small">'+esc(rx.text)+'</span></div>'+(it.ex.cue?'<div class="cue">'+esc(it.ex.cue)+'</div>':'')+howHtml(it.ex)+'</div></div>';
 }
 function unitLabel(u){return u==='s'?'sec':u==='reps'?'reps':u;}
