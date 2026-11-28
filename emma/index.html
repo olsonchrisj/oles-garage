@@ -222,6 +222,7 @@ const EQUIP=[
  {id:'abmat',name:'Rogue AB-2 AbMat',own:true},
  {id:'roller',name:'Foam roller + massage ball',own:true},
  {id:'fatgripz',name:'Fat Gripz',own:true},
+ {id:'sauna',name:'Sauna at the house',own:true},
  {id:'slamball',name:'Slam balls',own:false},
  {id:'hurdles',name:'Mini hurdles',own:false},
  {id:'bella',name:'15 kg Bella Bar',own:false},
@@ -361,10 +362,35 @@ X('cn_bike','Echo Bike sprints','condition',{eq:['echobike'],rx:{e:'6x15s',c:'8x
 X('cd_couch','Couch stretch','cooldown',{m:'check',rx:'1x60s/side',cue:'Back knee on a pad against the wall, squeeze the glute. Opens hip flexors tight from skating.'}),
 X('cd_frog','Frog / adductor rock','cooldown',{m:'check',rx:'1x10',cue:'Knees wide, rock hips back and forth slowly.'}),
 X('cd_lat',"Child's pose lat stretch",'cooldown',{m:'check',rx:'1x60s',cue:'Walk the hands to one side, breathe into the ribs.'}),
-X('cd_breath','Box breathing','cooldown',{m:'check',rx:'1x2min',cue:'4 in, 4 hold, 4 out, 4 hold. Downshift before leaving the garage.'})
+X('cd_breath','Box breathing','cooldown',{m:'check',rx:'1x2min',cue:'4 in, 4 hold, 4 out, 4 hold. Downshift before leaving the garage.'}),
+// ---------- off-day mobility ----------
+X('mb_ankle','Knee-to-wall ankle rocks','mob',{m:'check',rx:'2x10/side',cue:'Foot a few inches from the wall, drive the knee to the wall without the heel lifting. Inch back as it loosens.'}),
+X('mb_ir','Hip internal rotation lift-offs','mob',{m:'check',rx:'2x5/side',cue:'From 90/90, lift the back knee off the floor and hold 2 s. This is the range a goalie needs to get up from the butterfly.'}),
+X('mb_adductor','Half-kneeling adductor rocks','mob',{m:'check',rx:'2x10/side',cue:'One knee down, other leg straight out to the side. Rock hips back slowly, flat back.'}),
+X('mb_butterfly','Butterfly sit + forward lean','mob',{who:'emma',m:'check',rx:'1x60s',cue:'Soles together, knees falling out. Lean forward from the hips, not the upper back.'}),
+X('mb_pigeon','Pigeon stretch','mob',{m:'check',rx:'1x60s/side',cue:'Front shin across, back leg long. Stay tall at first, then walk the hands forward.'}),
+X('mb_deep','Deep squat hold + pry','mob',{m:'check',rx:'2x30s',cue:'Hold the rack or a post, sit all the way down. Elbows push the knees out, shift side to side.'}),
+X('mb_tspine','Open books','mob',{m:'check',rx:'2x8/side',cue:'On your side, knees stacked. Open the top arm across to the floor behind you, eyes follow the hand.'}),
+X('mb_thread','Thread the needle','mob',{m:'check',rx:'2x6/side',cue:'Hands and knees. Slide one arm under the other and reach, then open it to the ceiling.'}),
+X('mb_wall','Wall slides','mob',{m:'check',rx:'2x10',cue:'Back, head and arms on the wall. Slide up without the low back arching or arms coming off.'}),
+X('mb_sleeper','Sleeper stretch','mob',{who:'emma',m:'check',rx:'1x45s/side',cue:'Lie on the shooting-side shoulder, elbow at 90°. Gently press the hand toward the floor. Mild stretch only.'}),
+X('mb_hang','Dead hang','mob',{eq:['rack'],m:'check',rx:'2x30s',cue:'Relax the shoulders up by the ears and let the spine decompress. Feet can touch the box if grip gives out.'}),
+X('rc_sauna','Sauna','sauna',{eq:['sauna'],m:'check',rx:{e:'1x10 min',c:'2x12–15 min'},cue:''})
 ];
 const EXI={};EX.forEach(e=>EXI[e.id]=e);
 const HOW={
+mb_ankle:{s:['Kneel in a half-lunge facing a wall, front toes a few inches from it.','Drive the front knee forward to touch the wall. Keep the heel down.','If it is easy, slide the foot back a little. Work up to about 4–5 inches.'],q:'knee to wall ankle mobility'},
+mb_ir:{s:['Sit in 90/90: front leg bent in front, back leg bent to the side.','Keep the hips square and sit tall.','Lift the back knee off the floor and hold 2 seconds, then lower slowly.'],q:'90 90 hip internal rotation lift off'},
+mb_adductor:{s:['Kneel on one knee, the other leg straight out to the side, foot flat.','Hands on the floor, back flat.','Rock the hips back toward the heel until you feel the inner thigh, then forward. Slow.'],q:'half kneeling adductor rock'},
+mb_butterfly:{s:['Sit with the soles of the feet together, knees out.','Hold the ankles and sit tall.','Lean forward from the hips. Breathe and let the knees drop over time.'],q:'butterfly stretch'},
+mb_pigeon:{s:['From hands and knees, bring one knee forward with the shin angled across.','Slide the back leg straight behind you.','Stay tall for a few breaths, then walk the hands forward if it feels fine.'],q:'pigeon stretch'},
+mb_deep:{s:['Hold the rack upright for balance, feet shoulder-width.','Sit all the way down, heels flat if you can.','Use the elbows to push the knees out and shift side to side.'],q:'deep squat hold mobility'},
+mb_tspine:{s:['Lie on your side with knees bent and stacked, arms straight out in front.','Open the top arm up and across to the floor behind you.','Eyes follow the hand, knees stay together. Return slowly.'],q:'open book thoracic stretch'},
+mb_thread:{s:['Start on hands and knees.','Slide one arm under the other, palm up, and reach far.','Bring it back and open the same arm to the ceiling.'],q:'thread the needle stretch'},
+mb_wall:{s:['Stand with your back flat to the wall, arms in a goalpost shape on the wall.','Slide the arms up overhead.','Keep the low back, elbows and wrists touching the wall. Stop where they start to lift.'],q:'wall slides shoulder mobility'},
+mb_sleeper:{s:['Lie on the shooting-side shoulder, upper arm straight out from the body, elbow bent 90°.','Use the other hand to gently press the forearm toward the floor.','Mild stretch only, never pain in the front of the shoulder.'],q:'sleeper stretch'},
+mb_hang:{s:['Grab the pull-up bar with a shoulder-width grip.','Let the body hang and relax the shoulders up.','Breathe slowly. Put the feet on a box if the grip gives out.'],q:'dead hang shoulder'},
+rc_sauna:{s:['After training, not before. Shower and drink water first.','Sit on the lower bench if it feels too hot.','Get out right away if you feel dizzy, sick or a headache. Cool down slowly and drink water after.'],q:'sauna after workout'},
 pl_slb_g:{s:['Stand on one leg at one end of the garage.','Bound forward onto the other leg, then again, 3 bounds total.','Stick the last landing for two counts: knee over toes, hips back. Walk back and switch the starting leg.'],q:'single leg bound stick'},
 sp_fall_g:{s:['Stand tall with at least 5 m of clear floor ahead.','Lean forward from the ankles until you have to step.','Take 3 explosive steps, then brake. Leave a couple of meters before the wall. Walk back and rest fully.'],q:'falling start sprint drill'},
 ag_box_g:{s:['Set 4 markers in a 3 m square.','From corner 1: sprint to 2, shuffle to 3, backpedal to 4, shuffle back to 1.','Decelerate hard and low at every corner. Next rep goes the other direction.'],q:'4 cone box drill'},
@@ -671,6 +697,13 @@ function pick(slot,a,seed,used,tag,day,label){
  for(let i=0;i<c.length;i++){if(r<w[i])return c[i];r-=w[i];}return c[0];
 }
 function sportTag(a,day){return a==='chris'?'hockey':(day===2?'goalie':'lax');}
+const MOB={emma:[['p_roll','mb_ankle','p_9090','mb_ir','mb_adductor','mb_butterfly','cd_couch','cd_breath'],['p_roll','mb_tspine','mb_thread','mb_wall','mb_sleeper','mb_hang','cd_frog','mb_pigeon']],
+ chris:[['p_roll','mb_ankle','p_9090','mb_deep','mb_adductor','cd_couch','mb_pigeon','cd_breath'],['p_roll','mb_tspine','mb_thread','mb_hang','mb_ankle','p_cossack','mb_wall','cd_breath']]};
+function saunaSec(a){const e=EXI.rc_sauna;if(!fits(e,a))return null;return{type:'sauna',name:'Sauna (optional)',items:[{key:'sauna-0',label:'',slot:'sauna',ex:e,swapKey:''}]};}
+function genMob(a){const n=S.logs.filter(l=>l.athlete===a&&l.key==='mob').length;const ids=MOB[a][n%2].filter(id=>EXI[id]&&fits(EXI[id],a));
+ const secs=[{type:'mob',name:n%2?'Upper back, shoulders + hips':'Hips, groin + ankles',items:ids.map((id,i)=>({key:'mob-'+i,label:'',slot:'mob',ex:EXI[id],swapKey:''}))}];
+ const sa=saunaSec(a);if(sa)secs.push(sa);return{title:'Off-day mobility',secs,used:new Set(ids),tag:'',day:0,week:1};}
+function sesGen(a,ses){return ses.mob?genMob(a):genSession(a,ses.week,ses.day);}
 function genSession(a,week,day){
  const st=S.settings.athletes[a];const tpl=DAYS[day===4?1:day];const vseed=st.seed+'|d'+day;
  const used=new Set();const tag=sportTag(a,day);const secs=[];
@@ -686,6 +719,7 @@ function genSession(a,week,day){
  if((a==='chris'&&(day===1||day===3))||(a==='emma'&&st.phase==='off')){const f=mk('fin','','condition',0);if(f)secs.push({type:'fin',name:a==='chris'?'Finisher (optional)':'Finisher',items:[f]});}
  const cd=[];for(let i=0;cd.length<2&&i<6;i++){const it=mk('cool','','cooldown',i);if(it)cd.push(it);else break;}
  secs.push({type:'cool',name:'Cool-down',items:cd});
+ const sa=saunaSec(a);if(sa)secs.push(sa);
  return{title:tpl.title+(day===4?' (B)':''),secs,used,tag,day,week};
 }
 function unitOf(ex,reps){if(ex.unit)return ex.unit;if(/\d\s*s(\/side)?$/.test(reps)||/\ds\//.test(reps))return 's';if(/yd/.test(reps))return 'yd';if(/min/.test(reps))return 'min';if(/\dm(\/side)?$/.test(reps))return 'm';return 'reps';}
@@ -804,26 +838,26 @@ function rpeHelp(kind){
   :'<div class="small" style="margin-top:6px"><b>For a set, count reps left in the tank:</b></div>'+sets+'<div class="small muted">Main lifts aim for <b>RPE 7–8</b>: stop with 2–3 good reps left. When every set feels like that, add 5 lb next time.</div>')+'</details>';}
 function renderToday(){
  const a=S.a,st=S.settings.athletes[a];const list=blockSessions(a);
- let ses=list.find(s=>s.key===S.sel[a])||nextSession(a);
+ let ses=S.sel[a]==='mob'?mobSes(a):list.find(s=>s.key===S.sel[a])||nextSession(a);
  if(!ses){return personHero(a)+teamCard(a)+'<div class="card center"><h2 style="font-size:22px">Block '+st.block+' complete 💪</h2><p class="muted">All '+list.length+' sessions are logged. Retest in Progress, then start a fresh block with new exercise picks.</p><button class="btn pri block" data-act="newblock">Start block '+(st.block+1)+'</button></div>';}
- const g=genSession(a,ses.week,ses.day);const d=getDraft(a,ses,g);const wk=WEEKS[ses.week];
- const prev=S.logs.filter(l=>l.athlete===a&&l.key===ses.key).sort((x,y)=>(y.ts||0)-(x.ts||0))[0];
- const opts=list.map(s=>'<option value="'+s.key+'"'+(s.key===ses.key?' selected':'')+'>'+(isDone(a,s.key)?'✓ ':'')+'Wk '+s.week+' · Day '+s.day+' — '+esc(dayTitle(s.day))+'</option>').join('');
- const ct=a==='emma'?contacts(a,g):0;
- let h='<div class="card hero">'+(a==='emma'?CREST:'')+'<div class="spread"><div class="kicker">'+esc(PEOPLE[a].name)+' · Block '+st.block+' · Week '+ses.week+' · Day '+ses.day+'</div><span class="pill ac">'+esc(wk.n)+'</span></div>'+
-  '<h2>'+esc(g.title)+'</h2><div class="muted small">'+esc(wk.d)+'</div>'+
+ const g=sesGen(a,ses);const d=getDraft(a,ses,g);const wk=WEEKS[ses.week];const mob=!!ses.mob;
+ const prev=S.logs.filter(l=>l.athlete===a&&l.key===ses.key&&(!mob||l.date===today())).sort((x,y)=>(y.ts||0)-(x.ts||0))[0];
+ const opts=list.map(s=>'<option value="'+s.key+'"'+(s.key===ses.key?' selected':'')+'>'+(isDone(a,s.key)?'✓ ':'')+'Wk '+s.week+' · Day '+s.day+' — '+esc(dayTitle(s.day))+'</option>').join('')+'<option value="mob"'+(mob?' selected':'')+'>'+(mobToday(a)?'✓ ':'')+'Off-day mobility (~12 min)</option>';
+ const ct=a==='emma'&&!mob?contacts(a,g):0;
+ let h='<div class="card hero">'+(a==='emma'?CREST:'')+'<div class="spread"><div class="kicker">'+esc(PEOPLE[a].name)+(mob?' · Off day':' · Block '+st.block+' · Week '+ses.week+' · Day '+ses.day)+'</div>'+(mob?'':'<span class="pill ac">'+esc(wk.n)+'</span>')+'</div>'+
+  '<h2>'+esc(g.title)+'</h2><div class="muted small">'+(mob?'Easy and slow. Breathe into every stretch, nothing should hurt. Counts toward the week.':esc(wk.d))+'</div>'+
   '<div class="row" style="margin-top:10px">'+(ct?'<span class="pill">≈ '+ct+' foot contacts</span>':'')+'<span class="pill">'+(a==='chris'?'Hockey Sundays':st.phase==='in'?'In-season':'Off-season')+'</span>'+(ramping(a)?'<span class="pill">Return-to-training</span>':'')+(garageOnly()?'<span class="pill">Garage only</span>':'')+(prev?'<span class="pill ok">Logged '+fmtDate(prev.date)+'</span>':'')+'</div>'+
-  '<div style="margin-top:10px"><select data-act="pick">'+opts+'</select></div></div>';
+  '<div style="margin-top:10px"><select data-act="pick">'+opts+'</select></div>'+(mob?'':'<button class="btn sm ghost" style="margin-top:8px" data-act="open" data-key="mob">Off day? 12-min mobility →</button>')+'</div>';
  h+=teamCard(a);
- if(a==='chris')h+='<div class="card fuel"><b>Fuel first.</b> Have a small protein snack 60–90 min before training. Don’t lift heavy fasted. If it’s a low-appetite or queasy day, make it a rest day.</div>';
- h+='<div class="card" style="padding:10px 14px"><div class="restbar"><span class="small muted" style="flex:1">Rest timer</span><button class="btn sm" data-act="rest" data-s="60">60s</button><button class="btn sm" data-act="rest" data-s="90">90s</button><button class="btn sm" data-act="rest" data-s="120">2m</button><span class="t" id="restT">–</span></div></div>';
+ if(a==='chris'&&!mob)h+='<div class="card fuel"><b>Fuel first.</b> Have a small protein snack 60–90 min before training. Don’t lift heavy fasted. If it’s a low-appetite or queasy day, make it a rest day.</div>';
+ if(!mob)h+='<div class="card" style="padding:10px 14px"><div class="restbar"><span class="small muted" style="flex:1">Rest timer</span><button class="btn sm" data-act="rest" data-s="60">60s</button><button class="btn sm" data-act="rest" data-s="90">90s</button><button class="btn sm" data-act="rest" data-s="120">2m</button><span class="t" id="restT">–</span></div></div>';
  g.secs.forEach((sc,si)=>{if(!sc.items.length)return;
-  const sub=sc.type==='perf'?'Fresh legs, full effort, full rest':sc.type==='str'?'Superset A1↔A2, then B1↔B2↔B3':sc.type==='prep'?'~8 min':sc.type==='fin'?(a==='chris'?'Skip it if you’re beat up':'Hard but controlled'):'~5 min';
+  const sub=sc.type==='perf'?'Fresh legs, full effort, full rest':sc.type==='str'?'Superset A1↔A2, then B1↔B2↔B3':sc.type==='prep'?'~8 min':sc.type==='fin'?(a==='chris'?'Skip it if you’re beat up':'Hard but controlled'):sc.type==='mob'?'~12 min':sc.type==='sauna'?(a==='chris'?'After training, not before':'10 min max'):'~5 min';
   h+='<section class="sec"><div class="sec-h"><h3>'+esc(sc.name)+'</h3><span class="muted">'+sub+'</span></div>'+(sc.type==='str'?'<div style="padding:0 14px 6px">'+rpeHelp('set')+'</div>':'');
-  sc.items.forEach(it=>{h+=sc.type==='prep'||sc.type==='cool'?renderCheck(a,ses,g,sc,it,d):renderItem(a,ses,g,sc,it,d);});
+  sc.items.forEach(it=>{h+=it.ex.m==='check'?renderCheck(a,ses,g,sc,it,d):renderItem(a,ses,g,sc,it,d);});
   h+='</section>';});
- h+='<div class="card"><div class="kicker" style="margin-bottom:8px">How hard was it? (session RPE)</div>'+rpeHelp('session')+'<div style="height:8px"></div><div class="rpe">'+[1,2,3,4,5,6,7,8,9,10].map(n=>'<button data-act="rpe" data-n="'+n+'" class="'+(d.rpe===n?'on':'')+'">'+n+'</button>').join('')+'</div>'+
-  '<div class="small muted" style="margin-top:6px">6–7 = solid work · 8 = hard · 9–10 = too much for a training day</div>'+
+ h+='<div class="card">'+(mob?'':'<div class="kicker" style="margin-bottom:8px">How hard was it? (session RPE)</div>'+rpeHelp('session')+'<div style="height:8px"></div><div class="rpe">'+[1,2,3,4,5,6,7,8,9,10].map(n=>'<button data-act="rpe" data-n="'+n+'" class="'+(d.rpe===n?'on':'')+'">'+n+'</button>').join('')+'</div>'+
+  '<div class="small muted" style="margin-top:6px">6–7 = solid work · 8 = hard · 9–10 = too much for a training day</div>')+
   '<div style="margin-top:12px"><textarea data-f="notes" placeholder="Notes: band color, how she felt, anything sore…">'+esc(d.notes||'')+'</textarea></div>'+
   '<button class="btn pri block" style="margin-top:12px" data-act="save"'+(S.saving?' disabled':'')+'>'+(S.saving?'Saving…':'Save session')+'</button>'+
   '<div class="small muted center" style="margin-top:8px">Only sets you’ve ticked ✓ get saved.</div></div>';
@@ -833,8 +867,10 @@ function swapSelect(a,g,it){
  const c=cands(it.slot,a,g.tag).filter(e=>e.id===it.ex.id||!g.used.has(e.id));if(c.length<2)return '';
  return '<select class="mini" data-act="swap" data-sk="'+esc(it.swapKey)+'" aria-label="Swap exercise">'+c.map(e=>'<option value="'+e.id+'"'+(e.id===it.ex.id?' selected':'')+'>'+(e.id===it.ex.id?'⇄ Swap: ':'')+esc(e.name)+'</option>').join('')+'</select>';
 }
+const SAUNA={emma:'Lower bench, 10 minutes max, with an adult home. Get out right away if dizzy, sick or headachy. Water before and after.',
+ chris:'After training, never before. Two rounds with a cool shower or 5 min sitting outside between. 16–24 oz of water with electrolytes after. Skip it on a low-appetite or queasy day, or if you’ve been drinking.'};
 function renderCheck(a,ses,g,sc,it,d){
- const di=d.items[it.key]||{};const rx=itemRx(a,sc.type,it.ex,ses.week);
+ const di=d.items[it.key]||{};const rx=itemRx(a,sc.type,it.ex,ses.week);if(it.ex.id==='rc_sauna')it={...it,ex:{...it.ex,cue:SAUNA[a]}};
  return '<div class="checkrow"><button class="chk '+(di.done?'on':'')+'" data-act="cdone" data-k="'+it.key+'">✓</button><div class="grow"><div class="exn">'+esc(it.ex.name)+' <span class="muted small">'+esc(rx.text)+'</span></div>'+(it.ex.cue?'<div class="cue">'+esc(it.ex.cue)+'</div>':'')+howHtml(it.ex)+'</div></div>';
 }
 function unitLabel(u){return u==='s'?'sec':u==='reps'?'reps':u;}
@@ -939,7 +975,7 @@ function renderProgress(){
  h+='<div class="card"><h3 style="font-size:18px;margin-bottom:4px">Session history</h3>';
  if(!mine.length)h+='<div class="empty">No sessions logged yet. Finish one on the Today tab.</div>';
  mine.slice(0,40).forEach(l=>{const op=S.open[l.id];
-  h+='<div class="hist"><div class="spread"><button style="background:none;border:0;padding:0;text-align:left;flex:1" data-act="hist" data-id="'+esc(l.id)+'"><b>'+fmtDate(l.date)+'</b> · '+esc(l.title||'')+'<div class="small muted">Block '+esc(l.block)+' · Wk '+esc(l.week)+' · Day '+esc(l.day)+(l.rpe?' · RPE '+esc(l.rpe):'')+'</div></button><button class="btn sm ghost '+(S.confirm==='l'+l.id?'danger':'')+'" data-act="dellog" data-id="'+esc(l.id)+'">'+(S.confirm==='l'+l.id?'Delete?':'✕')+'</button></div>';
+  h+='<div class="hist"><div class="spread"><button style="background:none;border:0;padding:0;text-align:left;flex:1" data-act="hist" data-id="'+esc(l.id)+'"><b>'+fmtDate(l.date)+'</b> · '+esc(l.title||'')+'<div class="small muted">'+(l.key==='mob'?'Mobility · off day':'Block '+esc(l.block)+' · Wk '+esc(l.week)+' · Day '+esc(l.day))+(l.rpe?' · RPE '+esc(l.rpe):'')+'</div></button><button class="btn sm ghost '+(S.confirm==='l'+l.id?'danger':'')+'" data-act="dellog" data-id="'+esc(l.id)+'">'+(S.confirm==='l'+l.id?'Delete?':'✕')+'</button></div>';
   if(op){h+='<ul class="clean small">'+l.items.filter(i=>(i.sets&&i.sets.length)||i.done).map(i=>'<li><b>'+esc(i.name)+'</b> '+(i.sets&&i.sets.length?'<span class="muted">'+i.sets.map(s=>(num(s.w)?esc(s.w)+'×':'')+esc(s.v==null?'':s.v)).join(', ')+(i.unit&&i.unit!=='reps'?' '+esc(unitLabel(i.unit)):'')+'</span>':'✓')+'</li>').join('')+'</ul>'+(l.notes?'<div class="note" style="margin-top:6px">'+esc(l.notes)+'</div>':'');}
   h+='</div>';});
  return h+'</div>';
@@ -972,7 +1008,9 @@ function updateRest(){const el=$('#restT');const left=Math.ceil((restEnd-Date.no
  else{el.textContent='GO';el.classList.add('go');if(left<-8){restEnd=0;clearInterval(restI);restI=null;el.textContent='–';el.classList.remove('go');}}}
 
 /* ============================== EVENTS ============================== */
-function curSes(){const a=S.a;return blockSessions(a).find(s=>s.key===S.sel[a])||nextSession(a);}
+function mobSes(a){const n=nextSession(a)||{};return{key:'mob',mob:true,week:n.week||1,day:0,block:S.settings.athletes[a].block};}
+function mobToday(a){return S.logs.some(l=>l.athlete===a&&l.key==='mob'&&l.date===today());}
+function curSes(){const a=S.a;if(S.sel[a]==='mob')return mobSes(a);return blockSessions(a).find(s=>s.key===S.sel[a])||nextSession(a);}
 document.addEventListener('click',async ev=>{
  const b=ev.target.closest('[data-act]');if(!b||b.tagName==='SELECT'||(b.tagName==='INPUT'&&b.type!=='checkbox'))return;
  const act=b.dataset.act,a=S.a;
@@ -1040,16 +1078,16 @@ document.addEventListener('input',ev=>{
 document.addEventListener('focusout',()=>{setTimeout(()=>{if(S.pendingRender){const ae=document.activeElement;if(!(ae&&$('#view').contains(ae)&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))){S.pendingRender=false;render();}}},50);});
 
 async function saveSession(){
- const a=S.a;const ses=curSes();if(!ses||S.saving)return;const g=genSession(a,ses.week,ses.day);const d=getDraft(a,ses,g);
+ const a=S.a;const ses=curSes();if(!ses||S.saving)return;const g=sesGen(a,ses);const d=getDraft(a,ses,g);
  const items=[];let any=false;
  g.secs.forEach(sc=>sc.items.forEach(it=>{const di=d.items[it.key];if(!di)return;const rx=itemRx(a,sc.type,it.ex,ses.week);
   if(it.ex.m==='check'){if(di.done)any=true;items.push({exId:it.ex.id,name:it.ex.name,label:it.label,sec:sc.type,m:'check',done:!!di.done});return;}
   const sets=(di.sets||[]).filter(s=>s.done).map(s=>({w:num(s.w),v:num(s.v)}));if(sets.length)any=true;
   items.push({exId:it.ex.id,name:it.ex.name,label:it.label,sec:sc.type,m:it.ex.m,unit:rx.unit,target:rx.target,rx:rx.text,sets});}));
  if(!any){toast('Tick off at least one set ✓ first');return;}
- const log={id:uid('L'),athlete:a,key:ses.key,block:ses.block,week:ses.week,day:ses.day,title:g.title,date:today(),ts:Date.now(),rpe:d.rpe||null,notes:String(d.notes||'').slice(0,2000),items};
+ const log={id:uid('L'),athlete:a,key:ses.key,block:ses.block,week:ses.week,day:ses.day,mob:ses.mob?1:undefined,title:g.title,date:today(),ts:Date.now(),rpe:d.rpe||null,notes:String(d.notes||'').slice(0,2000),items};
  S.saving=true;render();
- try{await Store.put('logs',log);delete S.drafts[a+'|'+ses.key];lsDel(draftKey(a,ses.key));S.sel[a]=null;S.saving=false;window.scrollTo(0,0);render();toast('Session saved 💪');}
+ try{await Store.put('logs',log);delete S.drafts[a+'|'+ses.key];lsDel(draftKey(a,ses.key));S.sel[a]=null;S.saving=false;window.scrollTo(0,0);render();toast(ses.mob?'Mobility logged 👍':'Session saved 💪');}
  catch(e){S.saving=false;render();dbErr(e);}
 }
 
