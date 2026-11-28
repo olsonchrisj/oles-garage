@@ -1,0 +1,21 @@
+{
+ "name": "Red Knights Training",
+ "short_name": "Red Knights",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#c8102e",
+ "theme_color": "#c8102e",
+ "icons": [
+  {
+   "src": "../emma-icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "../emma-icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
