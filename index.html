@@ -979,6 +979,7 @@ function renderGear(){
  const q=S.settings.equipment;let df=null;try{df=localStorage.getItem('og_default');}catch(e){}df=df||S.settings.defaultProfile||'last';
  let h='<div class="card"><h3 style="font-size:18px">Open the app to</h3><div class="small muted" style="margin:2px 0 8px">Which profile shows first when the app opens on this phone.</div><div class="seg wide">'+
   [['emma','Emma'],['chris','Chris'],['last','Last used']].map(([v,l])=>'<button data-act="defprof" data-v="'+v+'"'+(df===v?' class="on"':'')+'>'+l+'</button>').join('')+'</div></div>';
+ const aw=awakeOn(),wk='wakeLock' in navigator;h+='<div class="card"><h3 style="font-size:18px">Keep screen awake</h3><div class="small muted" style="margin:2px 0 8px">Stops the phone from locking while the app is open, so you don’t have to unlock between sets. It sleeps normally once you leave the app.</div><div class="seg wide"><button data-act="awake" data-v="1"'+(aw?' class="on"':'')+'>On</button><button data-act="awake" data-v="0"'+(aw?'':' class="on"')+'>Off</button></div>'+(wk?'':'<div class="small muted" style="margin-top:6px">This phone doesn’t support it. Update to iOS 18.4 or newer.</div>')+'</div>';
  const sp=S.settings.space||'auto';h+='<div class="card"><h3 style="font-size:18px">Training space</h3><div class="small muted" style="margin:2px 0 8px">Garage only takes all sled work off the plan, along with lacrosse wall ball. Sprints, agility and dodges shrink to short-space versions, and erg sprints and footwork drills fill in.</div><div class="seg wide">'+
   [['auto','Auto'],['in','Garage only'],['out','Use outside']].map(([v,l])=>'<button data-act="space" data-v="'+v+'"'+(sp===v?' class="on"':'')+'>'+l+'</button>').join('')+'</div><div class="small muted" style="margin-top:6px">'+(sp==='auto'?'Auto keeps you in the garage November through March. Right now: '+(garageOnly()?'garage only.':'outside allowed.'):sp==='in'?'Garage only, all year until you change it.':'Outside work allowed, all year until you change it.')+'</div></div>';
  h+='<div class="card"><h3 style="font-size:18px">Backup</h3><div class="small muted" style="margin:2px 0 8px">Workouts live on this phone. Save a backup file now and then (Files or iCloud Drive) so nothing is lost if the phone or browser gets reset.</div><div class="row" style="gap:8px"><button class="btn" data-act="backup">Save backup</button><label class="btn" style="cursor:pointer">Restore from file<input type="file" id="restorefile" accept=".json,.txt,application/json,text/plain" style="display:none"></label></div><div class="small muted" style="margin-top:6px">'+S.logs.length+' workouts · '+S.tests.length+' test results on this '+(Store.mode==='db'?'account':'phone')+'</div></div>';
@@ -1034,6 +1035,7 @@ document.addEventListener('click',async ev=>{
  if(act==='save'){await saveSession();return;}
  if(act==='open'){S.sel[a]=b.dataset.key;S.tab='today';window.scrollTo(0,0);render();return;}
  if(act==='days'){S.settings.athletes[a].days=+b.dataset.n;S.sel[a]=null;render();saveSettings();return;}
+ if(act==='awake'){const on=b.dataset.v==='1';try{localStorage.setItem('og_awake',on?'1':'0');}catch(e){}if(on)wakeReq();else wakeRel();render();toast(on?'Screen stays on while the app is open':'Screen sleeps normally');return;}
  if(act==='space'){S.settings.space=b.dataset.v;S.drafts={};render();saveSettings();toast(garageOnly()?'Garage-only plan':'Outside work is back in the plan');return;}
  if(act==='ramp'){S.settings.athletes[a].ramp=b.dataset.v==='1';render();saveSettings();toast(b.dataset.v==='1'?'Return-to-training on':'Full plan is back on');return;}
  if(act==='phase'){S.settings.athletes[a].phase=b.dataset.p;render();saveSettings();return;}
@@ -1083,6 +1085,15 @@ async function saveSession(){
  try{await Store.put('logs',log);delete S.drafts[a+'|'+ses.key];lsDel(draftKey(a,ses.key));S.sel[a]=null;S.saving=false;window.scrollTo(0,0);render();toast(ses.mob?'Mobility logged 👍':'Session saved 💪');}
  catch(e){S.saving=false;render();dbErr(e);}
 }
+
+/* ---------- keep screen awake ---------- */
+let wakeL=null;function awakeOn(){try{return localStorage.getItem('og_awake')!=='0';}catch(e){return true;}}
+async function wakeReq(){if(!('wakeLock' in navigator)||!awakeOn()||document.visibilityState!=='visible'||wakeL)return;
+ try{wakeL=await navigator.wakeLock.request('screen');wakeL.addEventListener('release',()=>{wakeL=null;});}catch(e){wakeL=null;}}
+function wakeRel(){if(wakeL){try{wakeL.release();}catch(e){}wakeL=null;}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')wakeReq();});
+['click','touchend'].forEach(t=>document.addEventListener(t,()=>{if(!wakeL)wakeReq();},{passive:true}));
+wakeReq();
 
 Store.init();
 </script>
