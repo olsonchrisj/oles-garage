@@ -245,23 +245,28 @@ X('p_cossack','Bodyweight Cossack squat','prep',{m:'check',rx:'2x5/side',cue:'Sh
 X('p_row','Easy row','prep',{eq:['rower'],m:'check',rx:'1x3min',cue:'Easy pace to warm up. Legs, body, then arms.'}),
 X('p_bandwalk','Lateral band walk','prep',{eq:['bands'],m:'check',rx:'2x10/side',cue:'Quarter squat, toes forward, knees pushed out.'}),
 // ---------- performance: plyo ----------
-X('pl_slb','Single-leg bound','plyo',{d1:1,rx:{e:'3x8',c:'3x5/side'},cue:'Bound forward off one leg, land on the other. Stick each landing for a one-count.'}),
+X('pl_slb','Single-leg bound','plyo',{out:1,d1:1,rx:{e:'3x8',c:'3x5/side'},cue:'Bound forward off one leg, land on the other. Stick each landing for a one-count.'}),
 X('pl_broad','Broad jump + stick','plyo',{rx:'3x4',cue:'Big arm swing, jump out, land soft in an athletic stance and hold 2 sec. Full reset between reps.'}),
 X('pl_box','Box jump (step down)','plyo',{eq:['box'],rx:{e:'3x5',c:'3x4'},cue:'Emma 20", Chris 24" to start. Land quiet, STEP down — never jump down.'}),
 X('pl_skater','Skater bound + stick','plyo lateral',{rx:'3x5/side',cue:'Push off the outside edge, land on the opposite foot, stick it. Goalie/hockey push pattern.'}),
 X('pl_pogo','Pogo hops','plyo',{rx:'2x20',cue:'Stiff ankles, bounce off the floor fast.'}),
 X('pl_hurdle','Mini-hurdle hops','plyo',{eq:['hurdles'],rx:'3x5',cue:'Continuous hops over 4–5 hurdles, minimal ground time.'}),
 // ---------- performance: speed ----------
-X('sp_resrun','Resistance run (sled + harness)','speed',{eq:['sled'],d1:1,m:'bw',rx:{e:'4x20-25s',c:'4x20s'},cue:'Light sled (empty to +25 lb). Lean, drive knees, full effort. Driveway or street. Walk back to recover.'}),
-X('sp_march','Heavy sled march','speed',{eq:['sled'],m:'load',rx:{e:'3x20yd',c:'4x20yd'},cue:'Heavy enough you must march. Big knee drive, 45° body lean.'}),
-X('sp_push','Sled push','speed',{eq:['sled'],m:'load',rx:{e:'4x15yd',c:'5x20yd'},cue:'Low handles, arms locked, short powerful steps. Load in the weight field.'}),
+X('sp_resrun','Resistance run (sled + harness)','speed',{out:1,eq:['sled'],d1:1,m:'bw',rx:{e:'4x20-25s',c:'4x20s'},cue:'Light sled (empty to +25 lb). Lean, drive knees, full effort. Driveway or street. Walk back to recover.'}),
+X('sp_march','Heavy sled march','speed',{out:1,eq:['sled'],m:'load',rx:{e:'3x20yd',c:'4x20yd'},cue:'Heavy enough you must march. Big knee drive, 45° body lean.'}),
+X('sp_push','Sled push','speed',{out:1,eq:['sled'],m:'load',rx:{e:'4x15yd',c:'5x20yd'},cue:'Low handles, arms locked, short powerful steps. Load in the weight field.'}),
+X('sp_ergski','SkiErg sprint (8 s all-out)','speed',{eq:['skierg'],rx:{e:'5x8s',c:'6x8s'},unit:'s',cue:'Max effort for 8 seconds, then a full 60–90 s easy. Speed, not conditioning.'}),
+X('sp_ergrow','RowErg power strokes (6 s)','speed',{eq:['rower'],rx:{e:'5x6s',c:'6x6s'},unit:'s',cue:'From a dead stop, 6 seconds as hard as you can. Rest 60–90 s. Log peak watts or meters.'}),
+X('ag_dot','Dot drill (5-dot pattern)','agility',{rx:'3x20s',unit:'s',cue:'Tape 5 dots like the 5 on a die, 2 ft apart. Fast feet through the pattern, light on the balls of the feet.'}),
+X('ag_line','Quick-feet line hops','agility',{rx:'3x15s',unit:'s',cue:'Over a tape line: forward-back, then side to side. As many clean touches as you can.'}),
+X('ag_react','Reaction drop → 2-step burst','agility',{rx:'3x6',cue:'Partner drops a ball. React from athletic stance, 2 quick steps and catch it. Fits in a garage.'}),
 X('sp_wall','Wall drive switches','speed',{rx:'3x6/side',cue:'Hands on the wall, body at 45°. Switch knees fast, stay on the balls of the feet.'}),
-X('sp_fall','Falling-start 10-yd sprint','speed',{rx:'4x1',unit:'s',cue:'Lean until you have to step, then explode 10 yd. Full walk-back rest. Log time if someone is timing.'}),
+X('sp_fall','Falling-start 10-yd sprint','speed',{out:1,rx:'4x1',unit:'s',cue:'Lean until you have to step, then explode 10 yd. Full walk-back rest. Log time if someone is timing.'}),
 // ---------- performance: agility ----------
-X('ag_box','4-cone box drill (reverse, decel)','agility',{d1:1,rx:'2x1/side',unit:'s',cue:'5-yd square: sprint, shuffle, backpedal, shuffle. One rep each direction per set. Hard decel at every cone. Shoes or water bottles work as cones.'}),
-X('ag_5105','5-10-5 pro agility','agility',{rx:'4x1',unit:'s',cue:'Start in the middle, 5 yd one way, 10 back, 5 through. Touch the line, low hips on the turns.'}),
-X('ag_t','T-drill','agility',{rx:'3x1',unit:'s',cue:'Sprint 10, shuffle 5 left, 10 right, 5 left, backpedal 10.'}),
-X('ag_decel','Sprint 5 yd + stick decel','agility',{rx:'3x4',cue:'Accelerate 5 yd and stop in 2 steps, hips low, chest over knees.'}),
+X('ag_box','4-cone box drill (reverse, decel)','agility',{out:1,d1:1,rx:'2x1/side',unit:'s',cue:'5-yd square: sprint, shuffle, backpedal, shuffle. One rep each direction per set. Hard decel at every cone. Shoes or water bottles work as cones.'}),
+X('ag_5105','5-10-5 pro agility','agility',{out:1,rx:'4x1',unit:'s',cue:'Start in the middle, 5 yd one way, 10 back, 5 through. Touch the line, low hips on the turns.'}),
+X('ag_t','T-drill','agility',{out:1,rx:'3x1',unit:'s',cue:'Sprint 10, shuffle 5 left, 10 right, 5 left, backpedal 10.'}),
+X('ag_decel','Sprint 5 yd + stick decel','agility',{out:1,rx:'3x4',cue:'Accelerate 5 yd and stop in 2 steps, hips low, chest over knees.'}),
 X('ag_hurdle','Lateral mini-hurdle run-through','agility',{eq:['hurdles'],rx:'3x2/side',cue:'Quick lateral steps over 5 hurdles, eyes up.'}),
 // ---------- performance: rotational power ----------
 X('rp_scoop','Med ball rotational scoop toss (wall)','rotpower',{eq:['medball'],fixed:1,m:'load',rx:{e:'3x5/side',c:'3x6/side'},cue:'Emma 10 lb, Chris 20 lb. Load the back hip and throw through the wall. Wall balls are fine for this but don’t slam them.'}),
@@ -273,17 +278,17 @@ X('rp_lmrot','Landmine rotation','rotpower',{eq:['landmine','barbell'],m:'load',
 X('la_shuffle','Lateral shuffle + stick (5 yd)','lateral',{rx:'3x4/side',cue:'Low, fast shuffle, stick on the outside leg without the knee caving.'}),
 X('la_slide','Slideboard strides','lateral',{eq:['slideboard'],rx:'4x20s',cue:'Full push, finish over the lead leg like a skating stride.'}),
 X('la_hurdle','Lateral mini-hurdle hops','lateral',{eq:['hurdles'],rx:'3x5/side'}),
-X('la_drag','Lateral sled drag','lateral',{eq:['sled'],m:'load',rx:'3x20yd/side',cue:'Strap on the hip/hands, low stance, step-together without crossing feet.'}),
+X('la_drag','Lateral sled drag','lateral',{out:1,eq:['sled'],m:'load',rx:'3x20yd/side',cue:'Strap on the hip/hands, low stance, step-together without crossing feet.'}),
 X('la_stepup','Lateral box step-up drive','lateral',{eq:['box'],rx:'3x6/side',cue:'Drive through the box leg and pop the knee up. Controlled down.'}),
 // ---------- performance: sport-specific ----------
 X('sg_butter','Butterfly drop + recover','sport',{who:'emma',tag:'goalie',rx:'3x6/side',cue:'Knee pads or on the AbMat. Drop to butterfly, recover to stance with one leg, alternate sides. Fast but controlled.'}),
 X('sg_react','Reaction ball drops (partner)','sport',{who:'emma',tag:'goalie',rx:'3x10',cue:'Partner holds a tennis ball in each hand at shoulder height and drops one. Catch it before the 2nd bounce from ready stance.'}),
 X('sg_tpush','Shuffle → T-push footwork','sport',{who:'emma',tag:'goalie',rx:'3x20s',cue:'Goalie stance. Short shuffles then a T-push across 3 markers, stop square to the "puck".'}),
-X('sl_split','Split dodge + accelerate','sport',{who:'emma',tag:'lax',rx:'4x2/side',cue:'Plant, cut hard across, then 5-yd burst. Sell the fake with the shoulders.'}),
-X('sl_wall','Lacrosse wall ball','sport',{who:'emma',tag:'lax',rx:'1x100',cue:'Outside wall or rebounder: 50 right, 50 left. Mix quick-stick and catch-cradle-throw.'}),
-X('sl_roll','Roll dodge + finish','sport',{who:'emma',tag:'lax',rx:'3x3/side',cue:'Plant, drop the hips and spin off the defender, then accelerate 5 yd.'}),
-X('sh_xover','Crossover step + 5-yd sprint','sport',{who:'chris',tag:'hockey',rx:'3x3/side',cue:'Crossover first step, low hips, explode. Same first move as a defensive pivot.'}),
-X('sh_latspr','Lateral bound → 10-yd sprint','sport',{who:'chris',tag:'hockey',rx:'3x3/side',cue:'Stick the bound, then sprint off the landing leg.'}),
+X('sl_split','Split dodge + accelerate','sport',{out:1,who:'emma',tag:'lax',rx:'4x2/side',cue:'Plant, cut hard across, then 5-yd burst. Sell the fake with the shoulders.'}),
+X('sl_wall','Lacrosse wall ball','sport',{out:1,who:'emma',tag:'lax',rx:'1x100',cue:'Outside wall or rebounder: 50 right, 50 left. Mix quick-stick and catch-cradle-throw.'}),
+X('sl_roll','Roll dodge + finish','sport',{out:1,who:'emma',tag:'lax',rx:'3x3/side',cue:'Plant, drop the hips and spin off the defender, then accelerate 5 yd.'}),
+X('sh_xover','Crossover step + 5-yd sprint','sport',{out:1,who:'chris',tag:'hockey',rx:'3x3/side',cue:'Crossover first step, low hips, explode. Same first move as a defensive pivot.'}),
+X('sh_latspr','Lateral bound → 10-yd sprint','sport',{out:1,who:'chris',tag:'hockey',rx:'3x3/side',cue:'Stick the bound, then sprint off the landing leg.'}),
 X('sh_slide','Slideboard skating strides','sport',{eq:['slideboard'],who:'chris',tag:'hockey',rx:'4x30s',cue:'Full stride, hold the low skating posture the whole set.'}),
 // ---------- strength: squat ----------
 X('sq_goblet','Goblet squat','squat',{any:['kb','pb'],m:'load',d1:1,rx:{e:'3x8',c:'3x10'},cue:'Bell at the chest, elbows inside knees, sit between the heels. Pause 1 sec at the bottom.'}),
@@ -335,10 +340,10 @@ X('ca_farmer','Farmer carry','carry',{any:['pb','kb'],d1:1,m:'load',rx:'2x40yd',
 X('ca_suitcase','Suitcase carry','carry core',{eq:['kb'],m:'load',rx:'2x20yd/side',cue:'One bell, don’t lean. Anti-side-bend core work.'}),
 X('ca_rack','KB front-rack carry','carry',{eq:['kb'],m:'load',rx:'2x40yd',cue:'Bell(s) at the chest, elbows in, breathe behind the brace.'}),
 X('ca_fat','Fat Gripz farmer carry','carry',{eq:['pb','fatgripz'],who:'chris',m:'load',rx:'2x40yd',cue:'Grip and forearms, which helps with stick handling.'}),
-X('sp_drag','Backward sled drag','carry',{eq:['sled'],m:'load',rx:'3x20yd',cue:'Small quick steps backward, knees stay bent. Easy on knees and builds quads.'}),
+X('sp_drag','Backward sled drag','carry',{out:1,eq:['sled'],m:'load',rx:'3x20yd',cue:'Small quick steps backward, knees stay bent. Easy on knees and builds quads.'}),
 // ---------- finisher ----------
 X('cn_ski','SkiErg shift intervals','condition',{eq:['skierg'],rx:{e:'5x20s',c:'6x40s'},unit:'m',cue:'Chris: 40 s hard / 2:00 easy (one hockey shift). Emma: 20 s hard / 1:40 easy (goalie bursts). Log meters per rep.'}),
-X('cn_sled','Sled push intervals','condition',{eq:['sled'],m:'load',rx:{e:'5x15yd',c:'8x20yd'},cue:'Moderate load, sprint pace. Rest 3× the work time.'}),
+X('cn_sled','Sled push intervals','condition',{out:1,eq:['sled'],m:'load',rx:{e:'5x15yd',c:'8x20yd'},cue:'Moderate load, sprint pace. Rest 3× the work time.'}),
 X('cn_swing','KB swing EMOM','condition',{eq:['kb'],m:'load',rx:{e:'8x8',c:'10x10'},cue:'Every minute on the minute: do the reps, rest the remainder.'}),
 X('cn_row','RowErg intervals','condition',{eq:['rower'],rx:{e:'6x20s',c:'6x45s'},unit:'m',cue:'Chris: 45 s hard / 1:45 easy. Emma: 20 s hard / 1:40 easy. Log meters per rep.'}),
 X('cn_bike','Echo Bike sprints','condition',{eq:['echobike'],rx:{e:'6x15s',c:'8x20s'},unit:'cal',cue:'All-out sprint, then 1:00 easy spin. Log calories per rep.'}),
@@ -350,6 +355,11 @@ X('cd_breath','Box breathing','cooldown',{m:'check',rx:'1x2min',cue:'4 in, 4 hol
 ];
 const EXI={};EX.forEach(e=>EXI[e.id]=e);
 const HOW={
+sp_ergski:{s:['Set the SkiErg damper around 5–7.','On "go", pull as hard and fast as you can for 8 seconds.','Easy for 60–90 seconds, then repeat. Each rep should be as fast as the first.'],q:'skierg sprint intervals'},
+sp_ergrow:{s:['Strap in, damper around 6–8, start from a dead stop with the handle at the catch.','Drive hard with the legs for 6 seconds: short, explosive strokes.','Rest 60–90 seconds. Log peak watts or meters from the monitor.'],q:'rowing machine power strokes'},
+ag_dot:{s:['Tape 5 dots on the floor like the 5 on a die, about 2 ft apart.','Hop or step through a pattern (e.g. both feet center → corners → center) as fast as you can.','Stay on the balls of your feet. Switch patterns each set.'],q:'dot drill agility'},
+ag_line:{s:['Stand beside a tape line on the floor.','Hop forward and back over it as fast as you can for the time, then side to side.','Small, quick hops. Count clean touches and try to beat it next time.'],q:'line hops quick feet drill'},
+ag_react:{s:['Stand 2–3 steps from a partner holding a ball at shoulder height.','Partner drops the ball without warning.','React, take 2 quick steps and catch it before the second bounce. Vary the side.'],q:'reaction ball drop drill'},
 p_9090:{s:['Sit on the floor, both knees bent 90°: one leg in front of you, the other out to the side behind you.','Keep your chest tall and feet planted, and swing both knees over to the other side.','Keep going side to side, slowly. Use your hands behind you only if you have to.'],q:'90 90 hip switch'},
 p_wgs:{s:['Step into a long lunge, right foot forward.','Put your left hand on the floor and drop your right elbow toward the inside of your right foot.','Rotate open and reach your right hand to the ceiling, eyes following. Return, switch sides.'],q:"world's greatest stretch"},
 p_cars:{s:['Stand tall holding the rack with one hand.','Lift one knee up, then slowly rotate it out to the side, back, and around as big as you can.','Keep the rest of your body still. Reverse direction, then switch legs.'],q:'hip CARs standing'},
@@ -565,6 +575,7 @@ function kbSizes(){return String(S.settings.kbSizes||'').split(/[ ,]+/).map(Numb
 /* ============================== SETTINGS MERGE ============================== */
 function mergeSettings(raw){
  const d=defaultSettings();if(!raw||typeof raw!=='object')return d;
+ if(['auto','in','out'].includes(raw.space))d.space=raw.space;
  if(typeof raw.kbSizes==='string')d.kbSizes=raw.kbSizes.slice(0,80);
  if(raw.equipment&&typeof raw.equipment==='object')EQUIP.forEach(e=>{if(typeof raw.equipment[e.id]==='boolean')d.equipment[e.id]=raw.equipment[e.id];});
  if(raw.defaultProfile==='emma'||raw.defaultProfile==='chris')d.defaultProfile=raw.defaultProfile;
@@ -622,7 +633,8 @@ function setSync(t,cls){const el=$('#sync');el.innerHTML='<span class="dot '+(cl
 
 /* ============================== PLAN ENGINE ============================== */
 function hasEq(e){const q=S.settings.equipment;return e.eq.every(x=>q[x])&&(!e.any.length||e.any.some(x=>q[x]));}
-function fits(e,a){return (e.who==='both'||e.who===a)&&hasEq(e);}
+function garageOnly(){const sp=S.settings.space||'auto';if(sp==='in')return true;if(sp==='out')return false;const m=new Date().getMonth();return m>=10||m<=2;}
+function fits(e,a){return (e.who==='both'||e.who===a)&&hasEq(e)&&!(e.out&&garageOnly());}
 const RAMP={plyo:['pl_box','pl_pogo','rp_chest','rp_slam'],speed:['sp_push','sp_march'],agility:['la_shuffle','la_stepup','la_drag','la_slide'],lateral:['la_shuffle','la_slide','la_drag','la_stepup'],sport:['sh_slide','la_drag','la_shuffle']};
 function ramping(a){const st=S.settings.athletes[a];return a==='chris'&&!!(st&&st.ramp);}
 function cands(slot,a,tag){
@@ -780,7 +792,7 @@ function renderToday(){
  const ct=a==='emma'?contacts(a,g):0;
  let h='<div class="card hero">'+(a==='emma'?CREST:'')+'<div class="spread"><div class="kicker">'+esc(PEOPLE[a].name)+' · Block '+st.block+' · Week '+ses.week+' · Day '+ses.day+'</div><span class="pill ac">'+esc(wk.n)+'</span></div>'+
   '<h2>'+esc(g.title)+'</h2><div class="muted small">'+esc(wk.d)+'</div>'+
-  '<div class="row" style="margin-top:10px">'+(ct?'<span class="pill">≈ '+ct+' foot contacts</span>':'')+'<span class="pill">'+(a==='chris'?'Hockey Sundays':st.phase==='in'?'In-season':'Off-season')+'</span>'+(ramping(a)?'<span class="pill">Return-to-training</span>':'')+(prev?'<span class="pill ok">Logged '+fmtDate(prev.date)+'</span>':'')+'</div>'+
+  '<div class="row" style="margin-top:10px">'+(ct?'<span class="pill">≈ '+ct+' foot contacts</span>':'')+'<span class="pill">'+(a==='chris'?'Hockey Sundays':st.phase==='in'?'In-season':'Off-season')+'</span>'+(ramping(a)?'<span class="pill">Return-to-training</span>':'')+(garageOnly()?'<span class="pill">Garage only</span>':'')+(prev?'<span class="pill ok">Logged '+fmtDate(prev.date)+'</span>':'')+'</div>'+
   '<div style="margin-top:10px"><select data-act="pick">'+opts+'</select></div></div>';
  h+=teamCard(a);
  if(a==='chris')h+='<div class="card fuel"><b>Fuel first.</b> Have a small protein snack 60–90 min before training. Don’t lift heavy fasted. If it’s a low-appetite or queasy day, make it a rest day.</div>';
@@ -918,6 +930,8 @@ function renderGear(){
  const q=S.settings.equipment;let df=null;try{df=localStorage.getItem('og_default');}catch(e){}df=df||S.settings.defaultProfile||'last';
  let h='<div class="card"><h3 style="font-size:18px">Open the app to</h3><div class="small muted" style="margin:2px 0 8px">Which profile shows first when the app opens on this phone.</div><div class="seg wide">'+
   [['emma','Emma'],['chris','Chris'],['last','Last used']].map(([v,l])=>'<button data-act="defprof" data-v="'+v+'"'+(df===v?' class="on"':'')+'>'+l+'</button>').join('')+'</div></div>';
+ const sp=S.settings.space||'auto';h+='<div class="card"><h3 style="font-size:18px">Training space</h3><div class="small muted" style="margin:2px 0 8px">Garage only drops anything that needs a driveway or long runway: sled pushes and drags, sprints, long agility drills and dodges. Erg sprints and small-space footwork drills fill in.</div><div class="seg wide">'+
+  [['auto','Auto'],['in','Garage only'],['out','Use outside']].map(([v,l])=>'<button data-act="space" data-v="'+v+'"'+(sp===v?' class="on"':'')+'>'+l+'</button>').join('')+'</div><div class="small muted" style="margin-top:6px">'+(sp==='auto'?'Auto keeps you in the garage November through March. Right now: '+(garageOnly()?'garage only.':'outside allowed.'):sp==='in'?'Garage only, all year until you change it.':'Outside work allowed, all year until you change it.')+'</div></div>';
  h+='<div class="card"><h3 style="font-size:18px">Backup</h3><div class="small muted" style="margin:2px 0 8px">Workouts live on this phone. Save a backup file now and then (Files or iCloud Drive) so nothing is lost if the phone or browser gets reset.</div><div class="row" style="gap:8px"><button class="btn" data-act="backup">Save backup</button><label class="btn" style="cursor:pointer">Restore from file<input type="file" id="restorefile" accept=".json,.txt,application/json,text/plain" style="display:none"></label></div><div class="small muted" style="margin-top:6px">'+S.logs.length+' workouts · '+S.tests.length+' test results on this '+(Store.mode==='db'?'account':'phone')+'</div></div>';
  h+='<div class="card"><h3 style="font-size:18px">Your equipment</h3><div class="small muted" style="margin:2px 0 8px">The plan only picks exercises you can do with what’s ticked. Untick anything I got wrong from the photos.</div>';
  EQUIP.forEach(e=>{h+='<label class="eq"><input type="checkbox" data-act="eq" data-id="'+e.id+'"'+(q[e.id]?' checked':'')+'><div><div>'+esc(e.name)+'</div>'+(e.note?'<div class="small muted">'+esc(e.note)+'</div>':'')+'</div></label>';});
@@ -969,6 +983,7 @@ document.addEventListener('click',async ev=>{
  if(act==='save'){await saveSession();return;}
  if(act==='open'){S.sel[a]=b.dataset.key;S.tab='today';window.scrollTo(0,0);render();return;}
  if(act==='days'){S.settings.athletes[a].days=+b.dataset.n;S.sel[a]=null;render();saveSettings();return;}
+ if(act==='space'){S.settings.space=b.dataset.v;S.drafts={};render();saveSettings();toast(garageOnly()?'Garage-only plan':'Outside work is back in the plan');return;}
  if(act==='ramp'){S.settings.athletes[a].ramp=b.dataset.v==='1';render();saveSettings();toast(b.dataset.v==='1'?'Return-to-training on':'Full plan is back on');return;}
  if(act==='phase'){S.settings.athletes[a].phase=b.dataset.p;render();saveSettings();return;}
  if(act==='newblock'){
